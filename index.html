@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>갈매기가 돌아오는 밤 — 트레플레프의 머릿속</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500&family=Noto+Sans+KR:wght@200;300;400;500;700&family=Noto+Serif+KR:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --u:min(1vw,1.7778vh);
+  --ink:#121317; --ink2:#1c1d22; --paper:#f7f5f0; --sand:#d6cbbd; --sand2:#e9e2d6;
+  --gold:#b48a55; --gold2:#d9b47e; --mute:#8a8378; --line:rgba(0,0,0,.14);
+  --sans:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --serif:"Noto Serif KR","AppleMyungjo","Batang",serif;
+  --en:"Montserrat","Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#000;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;overflow:hidden;background:var(--paper);visibility:hidden;opacity:0;
+  transition:opacity .9s var(--ease),visibility 0s linear .9s,transform 1.1s var(--ease),clip-path 1.1s var(--ease);
+  transform:scale(1.04)}
+.slide.active{visibility:visible;opacity:1;transform:none;transition:opacity .9s var(--ease),visibility 0s,transform 1.4s var(--ease),clip-path 1.1s var(--ease);z-index:2}
+.slide.leaving{visibility:visible;opacity:0;transform:scale(.97);z-index:1}
+.slide.dark{background:var(--ink);color:#eee9e0}
+.slide.sand{background:var(--sand)}
+.pad{position:absolute;inset:0;padding:calc(var(--u)*6.5) calc(var(--u)*7) calc(var(--u)*7.5)}
+
+/* ===== type ===== */
+.eyebrow{font-family:var(--en);font-weight:400;letter-spacing:.32em;font-size:calc(var(--u)*.95);color:var(--gold);text-transform:uppercase}
+.dark .eyebrow{color:var(--gold2)}
+h1,h2,h3{font-weight:500;letter-spacing:-.02em}
+h2{font-size:calc(var(--u)*3.1);line-height:1.3;margin-top:calc(var(--u)*1.4)}
+.lead{font-size:calc(var(--u)*1.35);line-height:1.75;color:#55504a;font-weight:300}
+.dark .lead{color:#b9b2a7}
+.serif{font-family:var(--serif)}
+.small{font-size:calc(var(--u)*1.05);color:var(--mute);line-height:1.7}
+.num{font-family:var(--en);font-weight:200;letter-spacing:-.03em}
+
+/* ===== reveal animation ===== */
+.rv{opacity:0;transform:translateY(calc(var(--u)*2.2));filter:blur(6px);transition:opacity 1s var(--ease),transform 1.1s var(--ease),filter 1s var(--ease)}
+.active .rv{opacity:1;transform:none;filter:none}
+.active .rv.d1{transition-delay:.15s}.active .rv.d2{transition-delay:.3s}.active .rv.d3{transition-delay:.45s}
+.active .rv.d4{transition-delay:.6s}.active .rv.d5{transition-delay:.75s}.active .rv.d6{transition-delay:.9s}
+.active .rv.d7{transition-delay:1.05s}.active .rv.d8{transition-delay:1.2s}.active .rv.d9{transition-delay:1.35s}
+.line-in>span{display:block;overflow:hidden;padding:.06em 0 .16em;margin:-.06em 0 -.16em}
+.line-in>span>i{display:block;font-style:normal;transform:translateY(105%);transition:transform 1.1s var(--ease)}
+.active .line-in>span>i{transform:none}
+[data-step]{opacity:0;transform:translateY(calc(var(--u)*2));pointer-events:none;transition:opacity .8s var(--ease),transform .9s var(--ease)}
+[data-step].on{opacity:1;transform:none;pointer-events:auto}
+
+/* ===== UI chrome ===== */
+.bar{position:fixed;left:0;right:0;bottom:0;height:calc(var(--u)*4.2);display:flex;align-items:center;justify-content:space-between;
+  padding:0 calc(var(--u)*3);z-index:50;font-family:var(--en);font-size:calc(var(--u)*.85);letter-spacing:.2em;color:rgba(0,0,0,.45);pointer-events:none;transition:color .6s}
+body.on-dark .bar{color:rgba(255,255,255,.55)}
+.bar .btns{pointer-events:auto;display:flex;gap:calc(var(--u)*.6)}
+.bar button{all:unset;cursor:pointer;width:calc(var(--u)*2.6);height:calc(var(--u)*2.6);display:grid;place-items:center;border-radius:50%;border:1px solid currentColor;font-size:calc(var(--u)*1);opacity:.7;transition:opacity .3s,background .3s}
+.bar button:hover{opacity:1;background:rgba(127,127,127,.15)}
+.progress{position:fixed;left:0;top:0;height:2px;background:var(--gold);z-index:60;transition:width .9s var(--ease)}
+.stepdot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold2);margin-left:10px;vertical-align:middle;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.15}}
+.menu{position:fixed;inset:0;background:rgba(14,15,18,.94);backdrop-filter:blur(8px);z-index:80;color:#eee;display:none;padding:calc(var(--u)*5) calc(var(--u)*7);overflow:auto}
+.menu.open{display:block;animation:fade .4s}
+@keyframes fade{from{opacity:0}}
+.menu h3{font-family:var(--en);letter-spacing:.3em;font-weight:300;font-size:calc(var(--u)*1);color:var(--gold2);margin-bottom:calc(var(--u)*2)}
+.menu ol{columns:3;column-gap:calc(var(--u)*4);list-style:none}
+.menu li{break-inside:avoid;padding:calc(var(--u)*.55) 0;border-bottom:1px solid rgba(255,255,255,.08);cursor:pointer;font-size:calc(var(--u)*1.1);color:#cfc8bd;display:flex;gap:1em}
+.menu li b{font-family:var(--en);font-weight:300;color:var(--gold2);width:2.2em}
+.menu li:hover{color:#fff}
+.menu li.chap{color:var(--gold2);margin-top:calc(var(--u)*1)}
+#fx{position:fixed;inset:0;z-index:5;pointer-events:none}
+
+/* ===== COVER ===== */
+.cover{background:#07080b;color:#efe9df}
+.cover .bg{position:absolute;inset:-5%;background:url(img/cover.jpg) center/cover;filter:blur(40px) brightness(.45);transform:scale(1.1)}
+.cover .poster{position:absolute;right:calc(var(--u)*7);top:50%;height:86%;aspect-ratio:2/3;transform:translateY(-50%);
+  background:url(img/cover.jpg) center/cover;box-shadow:0 30px 80px rgba(0,0,0,.7);border-radius:2px;overflow:hidden}
+.active .poster{animation:kb 22s ease-out forwards}
+.cover .poster::after{content:"";position:absolute;left:50%;top:69%;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(255,220,160,.35),transparent 60%);animation:lamp 4s infinite;mix-blend-mode:screen}
+@keyframes lamp{0%,100%{opacity:.6}45%{opacity:1}50%{opacity:.4}55%{opacity:1}}
+.cover .txt{position:absolute;left:calc(var(--u)*7);top:50%;transform:translateY(-50%);width:50%}
+.cover h1{font-family:var(--serif);font-weight:400;font-size:calc(var(--u)*7.2);line-height:1.12;letter-spacing:-.04em;margin:calc(var(--u)*2.4) 0 calc(var(--u)*1.6)}
+.cover .sub{font-family:var(--serif);font-size:calc(var(--u)*2);color:var(--gold2);font-weight:300}
+.cover p{margin-top:calc(var(--u)*2.6);font-size:calc(var(--u)*1.3);line-height:1.8;color:#b8b0a4;font-weight:300}
+.cover .meta{margin-top:calc(var(--u)*4);font-size:calc(var(--u)*.95);color:#8f887d;letter-spacing:.05em}
+.enter{display:inline-flex;align-items:center;gap:1em;margin-top:calc(var(--u)*3);font-family:var(--en);font-size:calc(var(--u)*.9);letter-spacing:.35em;color:#efe9df;
+  border:1px solid rgba(255,255,255,.35);padding:calc(var(--u)*1) calc(var(--u)*2);cursor:pointer;transition:.4s;background:none}
+.enter:hover{background:#efe9df;color:#111}
+.enter i{font-style:normal;animation:nudge 1.6s infinite}
+@keyframes nudge{50%{transform:translateX(6px)}}
+@keyframes kb{from{background-size:auto 100%;background-position:50% 50%}to{background-size:auto 108%;background-position:50% 40%}}
+
+/* ===== split / stats ===== */
+.split{display:grid;grid-template-columns:46% 54%;height:100%}
+.split>div{position:relative;padding:calc(var(--u)*6.5) calc(var(--u)*6)}
+.big-sentence{font-family:var(--serif);font-size:calc(var(--u)*2.3);line-height:1.75;font-weight:300;margin-top:calc(var(--u)*6)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*5) calc(var(--u)*4);margin-top:calc(var(--u)*8)}
+.stat .num{font-size:calc(var(--u)*7.5);line-height:1}
+.stat .num small{font-size:.35em;font-weight:300;margin-left:.1em}
+.stat .small{margin-top:calc(var(--u)*1.2);color:#5d574f}
+
+/* ===== tables / lists ===== */
+.rows{margin-top:calc(var(--u)*3.4);border-top:1px solid var(--line)}
+.rows .r{display:grid;grid-template-columns:22% 78%;padding:calc(var(--u)*1.55) 0;border-bottom:1px solid var(--line);font-size:calc(var(--u)*1.3);align-items:baseline}
+.rows .r b{font-weight:500;color:var(--gold)}
+.rows .r span{font-weight:300}
+
+.chapter{background:var(--ink);color:#efe9df}
+.chapter .bgimg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.28;filter:grayscale(.3)}
+.active .chapter-img,.chapter.active .bgimg{animation:kb2 14s ease-out forwards}
+@keyframes kb2{from{transform:scale(1.15)}to{transform:scale(1)}}
+.chapter .bigno{position:absolute;right:calc(var(--u)*5);bottom:calc(var(--u)*-6);font-family:var(--en);font-weight:200;font-size:calc(var(--u)*38);line-height:1;color:rgba(255,255,255,.07)}
+.chapter .ct{position:absolute;left:calc(var(--u)*7);top:50%;transform:translateY(-50%)}
+.chapter .en{font-family:var(--en);font-weight:200;font-size:calc(var(--u)*8);letter-spacing:-.03em;line-height:1}
+.chapter h2{font-size:calc(var(--u)*2.6);font-weight:300;margin-top:calc(var(--u)*1)}
+.chapter p{margin-top:calc(var(--u)*2.4);font-size:calc(var(--u)*1.35);line-height:1.8;color:#b9b2a7;font-weight:300}
+
+.qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*1.6);margin-top:calc(var(--u)*4)}
+.q{background:#fff;padding:calc(var(--u)*2.4) calc(var(--u)*2);min-height:calc(var(--u)*26);position:relative;border-top:3px solid var(--gold);transition:transform .5s var(--ease),box-shadow .5s}
+.q:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(0,0,0,.08)}
+.q .num{font-size:calc(var(--u)*3.6);color:var(--gold)}
+.q h4{font-size:calc(var(--u)*1.45);line-height:1.5;font-weight:500;margin:calc(var(--u)*1.6) 0 calc(var(--u)*1.4)}
+.q p{font-size:calc(var(--u)*1.08);line-height:1.75;color:#6d665d;font-weight:300}
+
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*2);margin-top:calc(var(--u)*4)}
+.card{padding:calc(var(--u)*2.4);border:1px solid var(--line);background:rgba(255,255,255,.5)}
+.dark .card{border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.03)}
+.card .eyebrow{font-size:calc(var(--u)*.8)}
+.card h4{font-size:calc(var(--u)*1.6);font-weight:500;margin:calc(var(--u)*1.2) 0}
+.card p{font-size:calc(var(--u)*1.12);line-height:1.75;color:#6d665d;font-weight:300}
+.dark .card p{color:#aaa397}
+.card.hl{background:var(--ink);color:#eee;border-color:var(--ink)}
+.card.hl p{color:#bdb5a9}
+
+table.pos{width:100%;border-collapse:collapse;margin-top:calc(var(--u)*3);font-size:calc(var(--u)*1.12)}
+.pos th{font-weight:400;color:var(--mute);text-align:left;font-size:calc(var(--u)*.95);padding:calc(var(--u)*.9) calc(var(--u)*1);border-bottom:1px solid var(--ink)}
+.pos td{padding:calc(var(--u)*1.15) calc(var(--u)*1);border-bottom:1px solid var(--line);font-weight:300;line-height:1.55}
+.pos td:first-child{font-weight:500}
+.pos tr.me td{background:var(--ink);color:#f0ebe2;border:none;padding:calc(var(--u)*1.6) calc(var(--u)*1)}
+.pos tr.me td:first-child{color:var(--gold2)}
+.pos tbody tr{opacity:0;transform:translateX(-20px);transition:.7s var(--ease)}
+.active .pos tbody tr{opacity:1;transform:none}
+.active .pos tbody tr:nth-child(2){transition-delay:.15s}.active .pos tbody tr:nth-child(3){transition-delay:.3s}
+.active .pos tbody tr:nth-child(4){transition-delay:.45s}.active .pos tbody tr:nth-child(5){transition-delay:.9s}
+
+.errc{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:calc(var(--u)*4);border-top:1px solid var(--ink)}
+.errc>div{padding:calc(var(--u)*2.2) calc(var(--u)*2) calc(var(--u)*2);border-right:1px solid var(--line)}
+.errc>div:last-child{border:none;background:var(--ink);color:#eee}
+.errc .en{font-family:var(--en);font-weight:300;font-size:calc(var(--u)*2.4)}
+.errc .ko{font-size:calc(var(--u)*1);color:var(--gold);margin-top:.3em}
+.errc ul{list-style:none;margin-top:calc(var(--u)*2.2)}
+.errc li{font-size:calc(var(--u)*1.2);line-height:1.5;padding:calc(var(--u)*.8) 0;border-top:1px solid var(--line);font-weight:300}
+.errc>div:last-child li{border-color:rgba(255,255,255,.15)}
+
+/* layers */
+.layers{display:flex;gap:calc(var(--u)*1.2);margin-top:calc(var(--u)*5);align-items:stretch}
+.layer{flex:1;padding:calc(var(--u)*3) calc(var(--u)*2.4);position:relative;min-height:calc(var(--u)*24)}
+.layer:nth-child(1){background:var(--sand2)}.layer:nth-child(2){background:var(--sand)}.layer:nth-child(3){background:var(--ink);color:#eee}
+.layer .num{font-size:calc(var(--u)*5);opacity:.35}
+.layer h4{font-size:calc(var(--u)*2.4);font-weight:500;margin:calc(var(--u)*1.2) 0}
+.layer p{font-size:calc(var(--u)*1.2);line-height:1.75;font-weight:300}
+.layer .verb{position:absolute;right:calc(var(--u)*2.4);top:calc(var(--u)*3);font-family:var(--serif);font-size:calc(var(--u)*1.4);color:var(--gold)}
+
+/* characters */
+.chars{position:relative;height:calc(var(--u)*33);margin-top:calc(var(--u)*1.5)}
+.chars svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.chars svg path{fill:none;stroke:#b6ab9b;stroke-width:1.2;stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 2s var(--ease) .6s}
+.active .chars svg path{stroke-dashoffset:0}
+.chars svg text{font-size:13px;fill:#8a8378;font-family:var(--sans)}
+.ch{position:absolute;margin-left:calc(var(--u)*-8.5);margin-top:calc(var(--u)*-2.8);text-align:center;width:calc(var(--u)*17)}
+.ch.main{margin-top:calc(var(--u)*-3.7)}
+.ch .dot{width:calc(var(--u)*5.6);height:calc(var(--u)*5.6);border-radius:50%;margin:0 auto calc(var(--u)*.9);display:grid;place-items:center;
+  font-family:var(--serif);font-size:calc(var(--u)*1.6);background:#fff;border:1px solid var(--line);transition:transform .4s}
+.ch:hover .dot{transform:scale(1.08)}
+.ch.main .dot{background:var(--ink);color:var(--gold2);width:calc(var(--u)*7.4);height:calc(var(--u)*7.4);font-size:calc(var(--u)*2)}
+.ch b{font-size:calc(var(--u)*1.25);font-weight:500}
+.ch p{font-size:calc(var(--u)*.98);color:#7a7369;line-height:1.5;margin-top:.3em;font-weight:300}
+
+/* acts */
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*1.4);margin-top:calc(var(--u)*3.6)}
+.act{background:#fff;overflow:hidden;cursor:pointer;transition:transform .5s var(--ease),box-shadow .5s}
+.act:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.1)}
+.act .ph{height:calc(var(--u)*13);background-size:cover;background-position:center;transition:transform 1.5s var(--ease)}
+.act:hover .ph{transform:scale(1.06)}
+.act .in{padding:calc(var(--u)*1.6) calc(var(--u)*1.8) calc(var(--u)*2)}
+.act .eyebrow{font-size:calc(var(--u)*.78)}
+.act h4{font-size:calc(var(--u)*1.5);font-weight:500;margin:calc(var(--u)*.7) 0 calc(var(--u)*.9)}
+.act p{font-size:calc(var(--u)*1.02);line-height:1.7;color:#6d665d;font-weight:300}
+
+/* ===== MAP ===== */
+.map{position:absolute;left:calc(var(--u)*7);right:calc(var(--u)*7);top:calc(var(--u)*17);bottom:calc(var(--u)*6.8)}
+.map .plan{position:absolute;left:9%;right:0;top:0;bottom:calc(var(--u)*4);border:2px solid var(--ink);display:grid;
+  grid-template-columns:1fr 1fr .62fr;grid-template-rows:1fr 1fr;gap:calc(var(--u)*1.2);padding:calc(var(--u)*1.2)}
+.zone{position:relative;overflow:hidden;cursor:pointer;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(var(--u)*1.6) calc(var(--u)*1.8)}
+.zone .ph{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 1.2s var(--ease),filter .6s;filter:brightness(.5) saturate(.8)}
+.zone:hover .ph{transform:scale(1.07);filter:brightness(.75)}
+.zone>*:not(.ph){position:relative}
+.zone .k{font-family:var(--en);font-size:calc(var(--u)*.8);letter-spacing:.25em;color:var(--gold2)}
+.zone h4{font-size:calc(var(--u)*1.75);font-weight:500;margin:.25em 0 .2em}
+.zone p{font-size:calc(var(--u)*1);color:#ddd5c9;font-weight:300}
+.zone .ord{position:absolute;right:calc(var(--u)*1.4);top:calc(var(--u)*1.2);width:calc(var(--u)*2.8);height:calc(var(--u)*2.8);border-radius:50%;background:var(--gold);color:#111;display:grid;place-items:center;font-family:var(--en);font-weight:500;font-size:calc(var(--u)*1.1)}
+.z1{grid-column:1;grid-row:1}.z2{grid-column:2/4;grid-row:1}.z0{grid-column:1/3;grid-row:2}.z3{grid-column:3;grid-row:2}
+.lobbybox{position:absolute;left:0;bottom:calc(var(--u)*4.6);width:8%;height:40%;cursor:pointer;color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(var(--u)*1)}
+.lobbybox .ph{position:absolute;inset:0;background:url(img/lobby.jpg) 45% center/cover;filter:brightness(.5)}
+.lobbybox>*:not(.ph){position:relative}
+.lobbybox h4{font-size:calc(var(--u)*1.3);font-weight:500}
+.lobbybox .k{font-family:var(--en);font-size:calc(var(--u)*.7);letter-spacing:.2em;color:var(--gold2)}
+.route{position:absolute;left:9%;right:0;bottom:0;display:flex;align-items:center;gap:calc(var(--u)*1);font-size:calc(var(--u)*1.15)}
+.route span{padding:.35em .9em;border:1px solid var(--line);border-radius:99px;opacity:0;transform:translateY(8px);transition:.6s var(--ease)}
+.route em{color:var(--gold);font-style:normal;opacity:0;transition:.6s}
+.active .route span,.active .route em{opacity:1;transform:none}
+.route .last{background:var(--ink);color:#fff;border-color:var(--ink)}
+.maphead{position:absolute;right:calc(var(--u)*7);top:calc(var(--u)*7);text-align:right}
+
+/* ===== ROOMS ===== */
+.room{background:#000;color:#f2ede4}
+.room .ph{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.12)}
+.room.active .ph{animation:roomkb 20s ease-out forwards}
+@keyframes roomkb{0%{transform:scale(1.18) translate(1%,1%);filter:brightness(.25)}12%{filter:brightness(1)}100%{transform:scale(1.02) translate(0,0);filter:brightness(1)}}
+.room .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.75) 0%,rgba(0,0,0,.3) 38%,rgba(0,0,0,0) 60%),linear-gradient(0deg,rgba(0,0,0,.7),rgba(0,0,0,0) 45%);transition:background 1s}
+.room.panel-on .shade{background:linear-gradient(90deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,.35) 40%,rgba(0,0,0,.5) 62%,rgba(0,0,0,.85) 100%),linear-gradient(0deg,rgba(0,0,0,.7),rgba(0,0,0,0) 45%)}
+.room .head{position:absolute;left:calc(var(--u)*6);bottom:calc(var(--u)*8);width:46%;z-index:3}
+.room .zk{font-family:var(--en);letter-spacing:.35em;font-size:calc(var(--u)*1);color:var(--gold2)}
+.room h2{font-family:var(--serif);font-weight:400;font-size:calc(var(--u)*6);line-height:1.1;margin:calc(var(--u)*1.2) 0 calc(var(--u)*1.6);letter-spacing:-.03em;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.room .tag{font-size:calc(var(--u)*1.5);line-height:1.7;font-weight:300;color:#e5ded2;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.room .min{display:inline-flex;align-items:baseline;gap:.4em;margin-top:calc(var(--u)*2.2);font-family:var(--en);font-weight:200;font-size:calc(var(--u)*3.2);color:#fff}
+.room .min small{font-family:var(--sans);font-size:calc(var(--u)*1);color:#bdb4a7;font-weight:300}
+.room .cap{position:absolute;left:calc(var(--u)*6);bottom:calc(var(--u)*4.6);font-size:calc(var(--u)*.85);color:rgba(255,255,255,.45);z-index:3}
+.routebar{position:absolute;top:calc(var(--u)*3.2);left:calc(var(--u)*6);display:flex;gap:calc(var(--u)*.5);align-items:center;z-index:4;font-size:calc(var(--u)*.95)}
+.routebar span{padding:.3em .9em;border-radius:99px;border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.55);transition:.5s}
+.routebar span.done{color:rgba(255,255,255,.8);border-color:rgba(255,255,255,.4)}
+.routebar span.now{background:var(--gold2);border-color:var(--gold2);color:#111;font-weight:500}
+.routebar i{width:calc(var(--u)*1.2);height:1px;background:rgba(255,255,255,.3)}
+.panel{position:absolute;right:calc(var(--u)*4);top:calc(var(--u)*8);bottom:calc(var(--u)*7);width:calc(var(--u)*38);z-index:4;
+  background:rgba(14,14,16,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12);padding:calc(var(--u)*2.6) calc(var(--u)*2.6);display:flex;flex-direction:column;gap:calc(var(--u)*1.6);overflow:hidden}
+.panel .ptitle{font-family:var(--serif);font-size:calc(var(--u)*1.6);color:var(--gold2)}
+.panel .it{border-top:1px solid rgba(255,255,255,.14);padding-top:calc(var(--u)*1.1);opacity:0;transform:translateX(30px);transition:.8s var(--ease)}
+.panel.on .it{opacity:1;transform:none}
+.panel.on .it:nth-child(3){transition-delay:.12s}.panel.on .it:nth-child(4){transition-delay:.24s}.panel.on .it:nth-child(5){transition-delay:.36s}.panel.on .it:nth-child(6){transition-delay:.48s}
+.panel .lb{font-size:calc(var(--u)*.88);color:var(--gold2);letter-spacing:.08em;margin-bottom:.45em}
+.panel .tx{font-size:calc(var(--u)*1.17);line-height:1.68;font-weight:300;color:#ece6dc}
+.panel .tx b{font-weight:500;color:#fff}
+.panel .orig{font-size:calc(var(--u)*1.02);color:#b9b1a5}
+.role{display:inline-block;background:var(--gold2);color:#111;font-weight:500;padding:.15em .7em;border-radius:2px;margin-right:.4em}
+.fx-layer{position:absolute;inset:0;pointer-events:none;z-index:2}
+/* room-specific fx */
+.mist{position:absolute;inset:-20%;background:radial-gradient(ellipse at 30% 60%,rgba(220,230,235,.22),transparent 50%),radial-gradient(ellipse at 70% 70%,rgba(220,230,235,.18),transparent 45%);animation:mist 18s ease-in-out infinite alternate}
+@keyframes mist{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
+.gull{position:absolute;width:calc(var(--u)*6);top:22%;left:-10%;opacity:0}
+.room.active .gull{animation:fly 14s linear 2s infinite}
+@keyframes fly{0%{left:-10%;top:30%;opacity:0}8%{opacity:.85}50%{top:16%}92%{opacity:.85}100%{left:110%;top:24%;opacity:0}}
+.gull path{fill:none;stroke:#f3f0ea;stroke-width:3;stroke-linecap:round;animation:flap .7s ease-in-out infinite alternate;transform-origin:50% 50%}
+@keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(-.5)}}
+.moonglow{position:absolute;left:50%;top:39%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(200,220,255,.35),rgba(200,220,255,0) 60%);mix-blend-mode:screen;animation:moon 5s ease-in-out infinite}
+@keyframes moon{50%{opacity:.35;transform:translate(-50%,-50%) scale(1.06)}}
+.lampglow{position:absolute;width:30%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,200,120,.45),transparent 60%);mix-blend-mode:screen;transform:translate(-50%,-50%);animation:lamp 5s infinite}
+.doorlight{position:absolute;left:44%;top:50%;width:14%;height:60%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(255,190,110,.4),transparent 65%);mix-blend-mode:screen;animation:lamp 3.2s infinite}
+.sway{position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.08) 45%,transparent 60%);animation:sweep 7s ease-in-out infinite}
+@keyframes sweep{from{transform:translateX(-40%)}50%{transform:translateX(30%)}to{transform:translateX(-40%)}}
+
+/* ===== timeline ===== */
+.tl{display:flex;margin-top:calc(var(--u)*4);height:calc(var(--u)*29);gap:4px}
+.tl .seg{position:relative;overflow:hidden;cursor:pointer;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(var(--u)*1.4);
+  transform-origin:left;transform:scaleX(0);transition:transform 1s var(--ease)}
+.active .tl .seg{transform:none}
+.tl .seg .ph{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.45);transition:filter .5s,transform 1.2s}
+.tl .seg:hover .ph{filter:brightness(.7);transform:scale(1.05)}
+.tl .seg>*:not(.ph){position:relative}
+.tl .num{font-size:calc(var(--u)*3);line-height:1}
+.tl .num small{font-size:.35em}
+.tl h5{font-size:calc(var(--u)*1.2);font-weight:500;margin:.4em 0}
+.tl p{font-size:calc(var(--u)*.95);line-height:1.55;color:#ddd4c8;font-weight:300}
+.tlscale{display:flex;justify-content:space-between;font-family:var(--en);font-size:calc(var(--u)*.85);color:var(--mute);margin-top:.8em}
+
+/* drama */
+.drama{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*1.4);margin-top:calc(var(--u)*3.6)}
+.drama .card{min-height:calc(var(--u)*20)}
+.principle{margin-top:calc(var(--u)*2.6);display:flex;align-items:center;gap:calc(var(--u)*3);padding:calc(var(--u)*2) calc(var(--u)*2.6);border:1px solid var(--gold);font-size:calc(var(--u)*1.3);font-weight:300}
+.principle b{color:var(--gold);font-weight:500;white-space:nowrap}
+
+/* after stage steps */
+.steps{display:flex;margin-top:calc(var(--u)*4.4);position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:calc(var(--u)*1.1);height:1px;background:rgba(255,255,255,.2)}
+.steps .st{flex:1;padding-right:calc(var(--u)*2);position:relative}
+.steps .st::before{content:"";display:block;width:calc(var(--u)*2.2);height:calc(var(--u)*2.2);border-radius:50%;border:1px solid var(--gold2);background:var(--ink);margin-bottom:calc(var(--u)*2)}
+.steps .st.hot::before{background:var(--gold2)}
+.steps .eyebrow{font-size:calc(var(--u)*.85)}
+.steps p{font-size:calc(var(--u)*1.1);line-height:1.75;color:#c9c1b5;font-weight:300;margin-top:calc(var(--u)*1.1)}
+
+/* persona */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.6);margin-top:calc(var(--u)*3.6)}
+.pc{display:flex;gap:calc(var(--u)*2);align-items:center;padding:calc(var(--u)*2.2);background:#fff;transition:.5s var(--ease)}
+.pc:hover{transform:translateX(8px)}
+.pc .ic{flex:none;width:calc(var(--u)*6.4);height:calc(var(--u)*6.4);border-radius:50%;background:var(--sand);display:grid;place-items:center;font-family:var(--serif);font-size:calc(var(--u)*2.2);color:var(--ink)}
+.pc h4{font-size:calc(var(--u)*1.55);font-weight:500}
+.pc p{font-size:calc(var(--u)*1.12);color:#6d665d;margin-top:.4em;font-weight:300}
+
+/* journey */
+.jr{display:grid;grid-template-columns:repeat(4,1fr);margin-top:calc(var(--u)*5);position:relative}
+.jr>div:not(.bar2){padding:calc(var(--u)*2.4) calc(var(--u)*2);border-left:1px solid var(--line);position:relative}
+.jr .bar2{position:absolute;left:0;top:0;height:3px;width:0;background:var(--gold);transition:width 1.6s var(--ease) .4s}
+.active .jr .bar2{width:100%}
+.jr .en{font-family:var(--en);font-weight:300;font-size:calc(var(--u)*2.4)}
+.jr .sub{font-size:calc(var(--u)*1);color:var(--gold);margin-top:.3em}
+.jr p{font-size:calc(var(--u)*1.2);line-height:1.85;margin-top:calc(var(--u)*1.6);font-weight:300}
+.who{display:flex;justify-content:space-between;margin-top:calc(var(--u)*3.4);font-family:var(--serif);font-size:calc(var(--u)*1.6)}
+.who span{opacity:.35;transition:1s}.active .who span{opacity:1}
+.active .who span:nth-child(3){transition-delay:.8s}.active .who span:nth-child(5){transition-delay:1.6s}
+.who i{flex:1;margin:0 1em;align-self:center;height:1px;background:var(--line)}
+
+/* schedule */
+.day{position:relative;margin-top:calc(var(--u)*5);height:calc(var(--u)*9);background:#eee9e0}
+.blk{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*.92);overflow:hidden;white-space:nowrap;
+  transform:scaleY(0);transform-origin:bottom;transition:transform .7s var(--ease)}
+.active .blk{transform:none}
+.blk.g{background:var(--sand)}.blk.c{background:repeating-linear-gradient(45deg,#e6e0d5 0 6px,#ddd6ca 6px 12px);color:transparent}
+.blk.p{background:var(--ink);color:var(--gold2)}.blk.pp{background:#3b3a3a;color:#ccc}
+.hours{position:relative;height:calc(var(--u)*2.4);margin-top:.5em}
+.hours span{position:absolute;transform:translateX(-50%);font-family:var(--en);font-size:calc(var(--u)*.85);color:var(--mute)}
+.legend{display:flex;gap:calc(var(--u)*2.4);margin-top:calc(var(--u)*2.4);font-size:calc(var(--u)*1.05);color:#5d574f}
+.legend i{display:inline-block;width:1em;height:1em;vertical-align:-.15em;margin-right:.4em}
+.sched{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*1.4);margin-top:calc(var(--u)*3)}
+.sched>div{border-top:2px solid var(--ink);padding-top:calc(var(--u)*1.2)}
+.sched .num{font-size:calc(var(--u)*3.2)}
+.sched p{font-size:calc(var(--u)*1.05);line-height:1.7;color:#6d665d;margin-top:.4em}
+
+/* funding */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);margin-top:calc(var(--u)*3.4);border-top:1px solid rgba(255,255,255,.2)}
+.kpis>div{padding:calc(var(--u)*2.4) calc(var(--u)*2) 0 0}
+.kpis .num{font-size:calc(var(--u)*6.4);color:#fff;line-height:1}
+.kpis .num small{font-size:.32em;margin-left:.1em}
+.kpis p{font-size:calc(var(--u)*1.05);color:#a8a094;margin-top:calc(var(--u)*1)}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*1.2);margin-top:calc(var(--u)*3.2)}
+.tier{padding:calc(var(--u)*2.2) calc(var(--u)*2.2);background:#fff;position:relative;transition:.5s var(--ease)}
+.tier:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(0,0,0,.08)}
+.tier .pr{font-family:var(--en);font-weight:200;font-size:calc(var(--u)*3.2);line-height:1}
+.tier .pr small{font-family:var(--sans);font-size:.33em;font-weight:400;margin-left:.2em}
+.tier h4{font-size:calc(var(--u)*1.3);font-weight:500;margin:calc(var(--u)*1.2) 0 .4em}
+.tier p{font-size:calc(var(--u)*1.05);color:#6d665d;font-weight:300}
+.tier.main{background:var(--ink);color:#eee}.tier.main p{color:#bdb5a9}.tier.main .pr{color:var(--gold2)}
+.tier .badge{position:absolute;right:calc(var(--u)*1.4);top:calc(var(--u)*1.4);font-size:calc(var(--u)*.8);border:1px solid currentColor;padding:.15em .6em;border-radius:99px;color:var(--gold)}
+
+/* budget */
+.bud{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*5);margin-top:calc(var(--u)*3.2)}
+.bud h4{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:calc(var(--u)*.8);font-weight:400;font-size:calc(var(--u)*1.15)}
+.bud h4 .num{font-size:calc(var(--u)*3.4);font-weight:200}
+.bud h4 .num small{font-size:.35em;font-family:var(--sans);margin-left:.2em}
+.bi{display:grid;grid-template-columns:38% 1fr 15%;align-items:center;gap:calc(var(--u)*1);padding:calc(var(--u)*.85) 0;border-bottom:1px solid var(--line);font-size:calc(var(--u)*1.06)}
+.bi .b{height:calc(var(--u)*.9);background:var(--line);position:relative}
+.bi .b i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--gold);transition:width 1.4s var(--ease)}
+.bi.in .b i{background:var(--ink)}
+.bi .v{text-align:right;font-family:var(--en);font-weight:400}
+.left{margin-top:calc(var(--u)*2.4);padding:calc(var(--u)*1.6) calc(var(--u)*2);background:var(--ink);color:#eee;display:flex;justify-content:space-between;align-items:center;font-size:calc(var(--u)*1.2)}
+.left .num{font-size:calc(var(--u)*2.6);color:var(--gold2)}
+
+/* prod */
+.prod{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*1.4);margin-top:calc(var(--u)*4)}
+.prod>div{padding:calc(var(--u)*2.4) calc(var(--u)*2);border-top:3px solid var(--gold);background:#fff;min-height:calc(var(--u)*25)}
+.prod .eyebrow{font-size:calc(var(--u)*.8)}
+.prod h4{font-size:calc(var(--u)*2);font-weight:500;margin:calc(var(--u)*1.4) 0}
+.prod p{font-size:calc(var(--u)*1.12);line-height:1.8;color:#6d665d;font-weight:300}
+.cal{display:flex;gap:calc(var(--u)*1);margin-top:calc(var(--u)*3)}
+.cal>div{flex:1;padding:calc(var(--u)*1.4) calc(var(--u)*1.6);border:1px solid var(--line);font-size:calc(var(--u)*1.1)}
+.cal b{font-family:var(--en);font-weight:300;font-size:calc(var(--u)*2.2);display:block;color:var(--gold)}
+
+/* thanks */
+.thanks{background:#05060a;color:#efe9df;text-align:center}
+.thanks .bg{position:absolute;inset:0;background:url(img/cover.jpg) center 40%/cover;filter:brightness(.4)}
+.thanks.active .bg{animation:kb2 20s ease-out forwards}
+.thanks .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,rgba(0,0,0,.25),rgba(0,0,0,.75))}
+.thanks h2{font-family:var(--serif);font-weight:300;font-size:calc(var(--u)*4.4);line-height:1.5;margin-top:calc(var(--u)*3)}
+.thanks p{margin-top:calc(var(--u)*3);font-size:calc(var(--u)*1.3);color:#bfb7ab;letter-spacing:.05em}
+
+.help{position:fixed;left:50%;top:calc(var(--u)*2);transform:translateX(-50%);z-index:70;background:rgba(0,0,0,.7);color:#eee;font-size:13px;padding:.6em 1.2em;border-radius:99px;opacity:0;transition:opacity .6s;pointer-events:none}
+.help.show{opacity:1}
+
+.mind-img{position:absolute;inset:0;background:url(img/treplev_mind.jpg) 50% 30%/cover}
+.active .mind-img{animation:mindzoom 18s ease-out forwards}
+@keyframes mindzoom{from{transform:scale(1.12);filter:brightness(.3)}15%{filter:brightness(1)}to{transform:scale(1);filter:brightness(1)}}
+.mind-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,7,12,.95) 0%,rgba(5,7,12,.75) 32%,rgba(5,7,12,0) 58%)}
+
+/* floor plan */
+.fplan{position:absolute;left:calc(var(--u)*7);right:calc(var(--u)*7);top:calc(var(--u)*17);bottom:calc(var(--u)*6.5)}
+.fplan svg{position:absolute;left:0;right:0;top:0;bottom:calc(var(--u)*4);width:100%;height:calc(100% - var(--u)*4)}
+.fplan .route{left:0}
+.walls path{fill:none;stroke:#2a2a2e;stroke-width:2;stroke-dasharray:2600;stroke-dashoffset:2600;transition:stroke-dashoffset 1.6s var(--ease)}
+.active .walls path{stroke-dashoffset:0}
+.fz{cursor:pointer;opacity:0;transform:translateY(8px);transition:opacity .8s var(--ease) var(--d),transform .8s var(--ease) var(--d)}
+.active .fz{opacity:1;transform:none}
+.fz rect:first-of-type{transition:filter .3s}
+.fz:hover rect:first-of-type{filter:brightness(.92) saturate(1.3)}
+.fz text{text-anchor:middle;font-family:var(--sans);fill:#2f2b27}
+.fz .t1{font-size:16px;font-weight:600}.fz .t2{font-size:12.5px;fill:#55504a}.fz .t3{font-size:12px;fill:#8a7f70}
+.arw path{fill:none;stroke:#a8814f;stroke-width:2;stroke-dasharray:90;stroke-dashoffset:90;transition:stroke-dashoffset .6s ease var(--d)}
+.active .arw path{stroke-dashoffset:0}
+.arw .t4{font-size:12px;fill:#a8814f;text-anchor:middle;opacity:0;transition:opacity .6s 2.6s}
+.active .arw .t4{opacity:1}
+.walker{opacity:0;transition:opacity 1s 2.8s}.active .walker{opacity:1}
+
+/* persona v2 */
+.pc{align-items:center;height:calc(var(--u)*13.4);overflow:hidden;cursor:default;transition:background .5s,transform .5s var(--ease),box-shadow .5s}
+.pc .ic{width:calc(var(--u)*8.4);height:calc(var(--u)*8.4);background:var(--sand);overflow:hidden;transition:transform .6s var(--ease),background .5s}
+.pc .ic svg{width:100%;height:100%}
+.pc .bd{fill:#5b5249}.pc .hd{fill:#867a6c}.pc .hr{fill:#2b2723}
+.pc .bg circle{fill:#fff;stroke:var(--sand);stroke-width:1}.pc .sym{fill:var(--gold)}
+.ptag{display:inline-block;font-size:.62em;font-weight:500;color:var(--gold);border:1px solid var(--gold);border-radius:99px;padding:.05em .7em;margin-left:.5em;vertical-align:.2em}
+.pc .sub{transition:opacity .4s,max-height .5s;max-height:3em}
+.pc .more{font-size:calc(var(--u)*1.08);line-height:1.7;color:#d9d1c4;margin-top:0;max-height:0;opacity:0;transform:translateY(10px);transition:max-height .6s var(--ease),opacity .5s,transform .6s var(--ease),margin .5s}
+.pc:hover,.slide:has(.stepmark.on) .pc{background:var(--ink);transform:none;box-shadow:0 20px 40px rgba(0,0,0,.18)}
+.pc:hover h4,.slide:has(.stepmark.on) .pc h4{color:#f3eee6}
+.pc:hover .ic,.slide:has(.stepmark.on) .pc .ic{background:#d9b47e;transform:scale(1.05)}
+.pc:hover .sub,.slide:has(.stepmark.on) .pc .sub{opacity:0;max-height:0}
+.pc:hover .more,.slide:has(.stepmark.on) .pc .more{max-height:8em;opacity:1;transform:none;margin-top:.5em}
+.slide:has(.stepmark.on) .pc:nth-child(2) .more{transition-delay:.1s}.slide:has(.stepmark.on) .pc:nth-child(3) .more{transition-delay:.2s}.slide:has(.stepmark.on) .pc:nth-child(4) .more{transition-delay:.3s}
+.stepmark{display:block;height:0}
+.print .help,.print .bar .btns,.print .screen-only{display:none!important}
+.print .walker{display:none}
+
+/* pdf export mode (?pdf) */
+@page{size:1280px 720px;margin:0}
+:root.pdf{--u:12.8px}
+.pdf,.pdf body{height:auto!important;overflow:visible!important;background:#000}
+.pdf *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pdf .deck{position:static}
+.pdf .slide{position:relative!important;width:1280px;height:720px;visibility:visible!important;opacity:1!important;transform:none!important;break-after:page;page-break-after:always}
+.pdf #fx,.pdf .bar,.pdf .progress,.pdf .help,.pdf .menu,.pdf .screen-only,.pdf .walker{display:none!important}
+.pdf .cover .bg{filter:none;transform:none;inset:0;background:radial-gradient(ellipse at 30% 40%,#1b1d24,#06070a 70%)!important}
+.pdf .cover .poster{top:calc(var(--u)*3.6);transform:none;animation:none!important;background-size:cover!important;background-position:center!important}
+.pdf .cover .poster::after{display:none}
+.pdf .cover .txt{top:calc(var(--u)*7);transform:none}
+.pdf .slide *{animation:none!important}
+.pdf .panel{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(14,14,16,.82)}
+/* relation chart */
+.rel{position:absolute;left:calc(var(--u)*7);right:calc(var(--u)*7);top:calc(var(--u)*14);bottom:calc(var(--u)*6.2)}
+.rel-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:1}
+.rel-svg line{stroke-width:1.6;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.2s var(--ease)}
+.rel-svg line.fam{stroke:#9b927f}.rel-svg line.love{stroke:#c0392b}
+.active .rel-svg line{stroke-dashoffset:0}
+.rel-svg text{font-size:calc(var(--u)*.92);fill:#5d574f;font-family:var(--sans);paint-order:stroke;stroke:var(--paper);stroke-width:5px;opacity:0;transition:opacity .8s}
+.rel-svg text.love{fill:#b03a2e}
+.active .rel-svg text{opacity:1}
+.pt{position:absolute;width:calc(var(--u)*13);margin-left:calc(var(--u)*-6.5);text-align:center;z-index:2;opacity:0;transform:translateY(14px) scale(.96);transition:opacity .8s var(--ease),transform .9s var(--ease)}
+.active .pt{opacity:1;transform:none}
+.pt img{display:block;height:calc(var(--u)*6.6);margin:0 auto;box-shadow:0 8px 18px rgba(0,0,0,.25);transition:transform .4s var(--ease)}
+.pt:hover img{transform:scale(1.08)}
+.pt .plate{display:inline-block;margin-top:calc(var(--u)*-.5);position:relative;padding:.12em .9em;font-size:calc(var(--u)*1.05);font-weight:500;color:#222;
+  background:linear-gradient(180deg,#f4f4f2,#c9c9c6 55%,#e6e6e3);border:1px solid #9d9d99;border-radius:2px;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.pt p{font-size:calc(var(--u)*.85);color:#7a7369;margin-top:.35em;line-height:1.3}
+.pt p b{color:var(--gold);font-weight:500}
+.pt.hero img{height:calc(var(--u)*7.6);box-shadow:0 0 0 2px var(--gold2),0 0 30px rgba(180,138,85,.55)}
+.pt.hero .plate{background:var(--ink);color:var(--gold2);border-color:var(--ink)}
+.pt.role-on .plate{background:linear-gradient(180deg,#f0d9b0,#c9a46b);border-color:#a4824f}
+.relside{position:absolute;left:62%;right:0;top:0;padding:calc(var(--u)*1.6) calc(var(--u)*2);border-left:1px solid var(--line);z-index:2}
+.relside .lg{display:flex;align-items:center;gap:.8em;font-size:calc(var(--u)*1.02);color:#5d574f;margin-top:calc(var(--u)*.9)}
+.lg-l,.lg-r{display:inline-block;width:calc(var(--u)*3);height:2px;background:#9b927f;position:relative}
+.lg-r{background:#c0392b}.lg-r::after{content:"";position:absolute;right:-1px;top:-4px;border-left:8px solid #c0392b;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.rs-box{margin-top:calc(var(--u)*1.6);padding:calc(var(--u)*1.4) calc(var(--u)*1.6);background:var(--ink);color:#e9e3d9;font-size:calc(var(--u)*1.1);line-height:1.6}
+.rs-box .lb{font-size:calc(var(--u)*.82);color:var(--gold2);letter-spacing:.06em}
+.rs-box b{color:#fff;font-weight:500}
+
+.still *,.still *::before,.still *::after{transition:none!important;animation-duration:0s!important;animation-delay:0s!important}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<canvas id="fx"></canvas>
+<div class="help" id="help">← → / Space 로 넘기기 · F 전체화면 · M 목차</div>
+
+<main class="deck" id="deck">
+
+<!-- 1 COVER -->
+<section class="slide cover dark" data-title="표지" data-chapter="" data-fx="papers">
+  <div class="bg"></div>
+  <div class="poster"></div>
+  <div class="txt">
+    <div class="eyebrow rv">Final Project · Performance Planning</div>
+    <h1 class="line-in"><span><i>갈매기가</i></span><span><i style="transition-delay:.15s">돌아오는 밤</i></span></h1>
+    <div class="sub rv d3">트레플레프의 머릿속</div>
+    <p class="rv d4">체호프 〈갈매기〉의 장면들로 지은 컨셉 전시와,<br>그 안에서 열리는 관객 참여형 도슨트 공연</p>
+    <div class="meta rv d5">공연기획 · 정용성 교수님 &nbsp;|&nbsp; 2026. 12. 18 &nbsp;|&nbsp; 배우 · 공연기획자 최웅</div>
+    <button class="enter rv d6 screen-only" onclick="next()">ENTER THE HOUSE <i>→</i></button>
+  </div>
+</section>
+
+<!-- 2 ONE SENTENCE -->
+<section class="slide" data-title="한 문장으로" data-chapter="Intro">
+  <div class="split">
+    <div style="background:var(--sand)">
+      <div class="eyebrow rv">In One Sentence</div>
+      <div class="big-sentence line-in">
+        <span><i>죽음 직전, 멈춰 버린 시간.</i></span>
+        <span><i style="transition-delay:.12s">트레플레프의 머릿속을 걷는다.</i></span>
+        <span><i style="transition-delay:.24s">그의 기억 속 인물이 되어</i></span>
+        <span><i style="transition-delay:.36s">함께 과거를 거슬러 오른다.</i></span>
+      </div>
+      <p class="lead rv d6" style="position:absolute;bottom:calc(var(--u)*7);color:#4f4941">작품 설명은 어느새 장면이 되고,<br>손님은 건네받은 대본으로 남은 배역이 된다.</p>
+    </div>
+    <div>
+      <div class="stats">
+        <div class="stat rv d2"><div class="num"><span class="count" data-to="2">0</span><small>days</small></div><div class="small">2027. 4. 17 ~ 18 주말 쇼케이스</div></div>
+        <div class="stat rv d3"><div class="num"><span class="count" data-to="6">0</span></div><div class="small">도슨트 공연, 하루 3회</div></div>
+        <div class="stat rv d4"><div class="num"><span class="count" data-to="12">0</span></div><div class="small">회당 손님<br>배역 8 + 지켜보는 손님 4</div></div>
+        <div class="stat rv d5"><div class="num"><span class="count" data-to="30">0</span><small>평</small></div><div class="small">소형 갤러리, 네 구역</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 WHAT CHANGED -->
+<section class="slide" data-title="중간 기획안에서 달라진 점" data-chapter="Intro">
+  <div class="pad">
+    <div class="eyebrow rv">What Changed</div>
+    <h2 class="rv d1">중간 기획안에서 달라진 점</h2>
+    <p class="lead rv d2" style="margin-top:calc(var(--u)*1.2)">전시와 공연의 결합은 유지하고, 관객이 배우가 되는 과정을 극의 중심에 둔다.</p>
+    <div class="rows">
+      <div class="r rv d3"><b>제작 규모</b><span>배우 1명, 주말 이틀, 현장 운영 2명</span></div>
+      <div class="r rv d4"><b>관객 참여</b><span>짧은 대본 → 선택 대사 → 자율 즉흥 → 공동 극중극</span></div>
+      <div class="r rv d5"><b>극의 구조</b><span>로비 프롤로그 → 서재에서 회귀 → 가족·사랑·예술 → 서재 귀환</span></div>
+      <div class="r rv d6"><b>결말</b><span>점수제 멀티 엔딩 삭제. 과정은 매회 다르고 결말은 하나.</span></div>
+      <div class="r rv d7"><b>시간</b><span>사전 전시 30분 + 공연 50분 + 커튼콜 5분 + 교류 15분</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CH1 -->
+<section class="slide chapter dark" data-title="1. Why — 왜 이 공연인가" data-chapter="01 Why" data-fx="dust">
+  <div class="bgimg" style="background-image:url(img/treplev_mind.jpg);background-size:auto 130%;background-position:85% 30%;background-repeat:no-repeat;opacity:.55"></div>
+  <div class="bigno">1</div>
+  <div class="ct">
+    <div class="eyebrow rv">Chapter 01</div>
+    <div class="en rv d1" style="margin-top:calc(var(--u)*1.4)">Why</div>
+    <h2 class="rv d2">왜 이 공연인가</h2>
+    <p class="rv d3">네 가지 질문에서 출발해, 트레플레프의 머릿속이라는 형식과<br>비슷한 공연 사이의 자리를 정리한다.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="네 가지 질문" data-chapter="01 Why">
+  <div class="pad">
+    <div class="eyebrow rv">01 — Questions</div>
+    <h2 class="rv d1">네 가지 질문에서 출발했다</h2>
+    <p class="lead rv d2" style="margin-top:calc(var(--u)*1)">관객의 자리, 끝난 무대의 세계, 무대가 없는 사람, 새로운 형식. 이 기획은 이 질문들에 대한 하나의 대답이다.</p>
+    <div class="qgrid">
+      <div class="q rv d3"><div class="num">Q1</div><h4>관객은 언제부터 조용히<br>앉아만 있게 되었을까?</h4><p>객석의 불을 끈 건 19세기 후반의 관습이다. 기획자는 그 계약을 다시 쓸 수 있다.</p></div>
+      <div class="q rv d4"><div class="num">Q2</div><h4>무대가 끝나면<br>그 세계도 사라져야 할까?</h4><p>세트와 소품은 배우가 없어도 이미 작품이다.</p></div>
+      <div class="q rv d5"><div class="num">Q3</div><h4>관객도 배우가<br>될 수 있지 않을까?</h4><p>객석에서 무대를 바라보던 사람들에게 배우와 마주 서고, 작품 속 인물이 되는 기회를 건넨다.</p></div>
+      <div class="q rv d6"><div class="num">Q4</div><h4>연극은 어떤 새로운<br>형식을 가질 수 있을까?</h4><p>트레플레프가 갈망했던 새로운 형식. 전시와 연극의 경계를 허물고, 그의 기억 속을 직접 걷는 공연을 만든다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide dark" data-title="Q2 · 슬립 노 모어를 보며" data-chapter="01 Why">
+  <div class="pad">
+    <div class="eyebrow rv">Q2 · Sleep No More</div>
+    <h2 class="rv d1" style="font-family:var(--serif);font-weight:300;font-size:calc(var(--u)*3.4);line-height:1.45">공연 전의 전시는 튜토리얼이 될 수 있고,<br>공연이 끝난 뒤의 무대는 전시가 될 수 있다</h2>
+    <p class="lead rv d2" style="margin-top:calc(var(--u)*1)">〈슬립 노 모어〉를 보며</p>
+    <div class="three">
+      <div class="card rv d3"><div class="eyebrow">Before · 공연이 시작되기 전</div><h4>예습이 필요한 공연</h4><p>전시를 먼저 걸으며 작품의 세계와 인물을 익힌다. 처음 온 관객도 이야기를 따라갈 수 있다.</p></div>
+      <div class="card rv d4"><div class="eyebrow">After · 공연이 끝난 뒤</div><h4>세계는 남아야 한다</h4><p>공연이 끝나도 무대와 소품은 하나의 전시 작품으로 남는다.</p></div>
+      <div class="card rv d5" style="border-color:var(--gold2)"><div class="eyebrow">So · 그래서 이 기획은</div><h4 style="color:var(--gold2)">공간을 먼저 전시로 짓는다</h4><p>배우는 정해진 시간에만 들어간다. 전시와 공연이 서로의 가치를 높인다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="왜 '트레플레프의 머릿속'인가" data-chapter="01 Why">
+  <div class="split" style="grid-template-columns:44% 56%">
+    <div style="background:#0b0e14;overflow:hidden;padding:0">
+      <div class="mind-img"></div>
+      
+    </div>
+    <div style="display:flex;flex-direction:column;justify-content:center;padding-left:calc(var(--u)*5)">
+      <div class="eyebrow rv">Why Treplev</div>
+      <div class="line-in serif" style="font-size:calc(var(--u)*1.9);line-height:1.75;font-weight:300;margin-top:calc(var(--u)*1.6);color:#3b3732">
+        <span><i>내가 연기하는 인물의 머릿속이 궁금해졌다.</i></span>
+        <span><i style="transition-delay:.12s">그는 무엇을 기억하고, 무엇을 생각했으며,</i></span>
+        <span><i style="transition-delay:.24s">왜 그런 결말에 이르렀을까.</i></span>
+      </div>
+      <p class="small rv d4" style="margin-top:calc(var(--u)*.8)">— 배우의 연습실에서</p>
+      <h2 class="rv d5" style="margin:calc(var(--u)*3.4) 0 calc(var(--u)*1.6);font-size:calc(var(--u)*2.4)">왜 '트레플레프의 머릿속'인가</h2>
+      <div class="rows" style="margin-top:0">
+        <div class="r rv d6" style="grid-template-columns:12% 88%"><b class="num" style="font-size:calc(var(--u)*2.2)">01</b><span><b style="color:var(--ink)">배우의 작업에서 출발했다</b><br><span class="small">〈갈매기〉의 트레플레프 역을 연습하며 그의 내면에 관심을 갖게 되었다.</span></span></div>
+        <div class="r rv d7" style="grid-template-columns:12% 88%"><b class="num" style="font-size:calc(var(--u)*2.2)">02</b><span><b style="color:var(--ink)">그의 머릿속이 궁금해졌다</b><br><span class="small">어떤 기억과 생각이 그를 비극적인 결말에 이르게 했을까.</span></span></div>
+        <div class="r rv d8" style="grid-template-columns:12% 88%"><b class="num" style="font-size:calc(var(--u)*2.2)">03</b><span><b style="color:var(--ink)">그의 시선으로 세계를 다시 구성한다</b><br><span class="small">트레플레프의 주관적인 기억과 감정을 전시와 공연으로 구현한다.</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="포지셔닝" data-chapter="01 Why">
+  <div class="pad">
+    <div class="eyebrow rv">01 — Positioning</div>
+    <h2 class="rv d1">바라보는 연극에서, 직접 경험하는 연극으로</h2>
+    <p class="lead rv d2" style="margin-top:calc(var(--u)*1)">참여형·몰입형·이머시브 공연을 만들고 싶었다. 공간적 몰입과 능동적인 참여를 결합해 관객이 배우의 상대역이 되는 형식을 시도한다.</p>
+    <table class="pos">
+      <thead><tr><th style="width:20%">공연</th><th style="width:13%">규모</th><th style="width:37%">몰입을 이끄는 것</th><th>관객의 자리</th></tr></thead>
+      <tbody>
+        <tr><td>〈슬립 노 모어〉</td><td>대형</td><td>건물 전체의 세트, 자유 이동</td><td>가면을 쓴 익명의 관찰자</td></tr>
+        <tr><td>〈블랙뮤즈〉</td><td>회당 10명 안팎</td><td>기계장치와 감각 연출</td><td>장치를 겪는 팬클럽 회원</td></tr>
+        <tr><td>〈내게 빛나는 모든 것〉</td><td>1인극</td><td>번호와 문장이 적힌 쪽지</td><td>문장을 읽는 조력자</td></tr>
+        <tr><td>미술관 도슨트 투어</td><td>전시장</td><td>해설자의 설명</td><td>따라다니며 듣는 관람객</td></tr>
+        <tr class="me"><td>〈갈매기가 돌아오는 밤〉</td><td>회당 12명</td><td>작품을 만든 인물의 안내, 손에 드는 대본, 거꾸로 흐르는 시간</td><td>기억 속 인물이 되어 함께 극을 만드는 '이 집의 사람'</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="slide" data-title="ERRC" data-chapter="01 Why">
+  <div class="pad">
+    <div class="eyebrow rv">01 — ERRC</div>
+    <h2 class="rv d1">무엇을 빼고, 줄이고, 늘리고, 새로 만들었나</h2>
+    <p class="lead rv d2" style="margin-top:calc(var(--u)*1)">11주차 태양의 서커스 분석 틀로 정리한 차별점.</p>
+    <div class="errc">
+      <div class="rv d3"><div class="en">Eliminate</div><div class="ko">빼기</div><ul><li>극장 객석과 프로시니엄</li><li>초심자에게 요구하는 즉흥</li><li>원작을 알아야 한다는 전제</li></ul></div>
+      <div class="rv d4"><div class="en">Reduce</div><div class="ko">줄이기</div><ul><li>출연 배우 1명</li><li>대관 기간, 주말 이틀</li><li>손님 대사, 장면당 3~6줄</li></ul></div>
+      <div class="rv d5"><div class="en">Raise</div><div class="ko">늘리기</div><ul><li>배우가 없는 시간의 가치</li><li>공간 자체의 이야기</li><li>공연 전후의 접점 (입문서, 문장의 벽)</li></ul></div>
+      <div class="rv d6"><div class="en">Create</div><div class="ko" style="color:var(--gold2)">만들기</div><ul><li>인물이 직접 하는 도슨트 공연</li><li>전시 동선이 곧 시간 역행인 구조</li><li>관객의 문장으로 자라는 전시</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- CH2 -->
+<section class="slide chapter dark" data-title="2. Work — 작품" data-chapter="02 Work" data-fx="dust">
+  <div class="bgimg" style="background-image:url(img/zone3_act1.jpg)"></div>
+  <div class="bigno">2</div>
+  <div class="ct">
+    <div class="eyebrow rv">Chapter 02</div>
+    <div class="en rv d1" style="margin-top:calc(var(--u)*1.4)">Work</div>
+    <h2 class="rv d2">작품</h2>
+    <p class="rv d3">입문서로 알고, 전시로 걷고, 공연으로 들어간다.<br>로비와 네 구역, 그리고 하나의 결말.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="세 개의 층" data-chapter="02 Work">
+  <div class="pad">
+    <div class="eyebrow rv">02 — Three Layers</div>
+    <h2 class="rv d1">입문서로 알고, 전시로 걷고, 공연으로 들어간다</h2>
+    <p class="lead rv d2" style="margin-top:calc(var(--u)*1)">주마등일 수도, 시간 회귀일 수도 있다. 관객은 기억 속 인물이 된다.</p>
+    <div class="layers">
+      <div class="layer rv d3"><div class="num">01</div><span class="verb">알고</span><h4>입문서</h4><p>5분 갈매기<br>인물 관계도와 막별 줄거리</p></div>
+      <div class="layer rv d4"><div class="num">02</div><span class="verb">걷고</span><h4>전시</h4><p>네 기억의 공간<br>이미지와 설치 · 오디오 가이드</p></div>
+      <div class="layer rv d5"><div class="num">03</div><span class="verb" style="color:var(--gold2)">들어간다</span><h4>공연</h4><p>로비에서 시작된 극이 서재와 세 기억을 지나 공동 창작으로 이어진다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="입문서 ① 인물 관계도" data-chapter="02 Work" data-rel="1">
+  <div class="pad">
+    <div class="eyebrow rv">입문서 · 5분 갈매기 ①</div>
+    <h2 class="rv d1">이 집의 사람들 <span style="font-weight:300;color:var(--mute);font-size:.6em;margin-left:.6em">인물 관계도</span></h2>
+    <div class="rel" id="rel">
+      <svg class="rel-svg"><defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#c0392b"/></marker>
+      </defs></svg>
+      <div class="pt" data-id="sorin" style="left:8%;top:0%"><img src="img/cast/sorin.jpg" alt=""><div class="plate">소린</div><p>영지의 주인</p></div>
+      <div class="pt role-on" data-id="arkadina" style="left:27%;top:0%"><img src="img/cast/arkadina.jpg" alt=""><div class="plate">아르카디나</div><p>유명 배우 · <b>손님 배역</b></p></div>
+      <div class="pt" data-id="trigorin" style="left:46%;top:0%"><img src="img/cast/trigorin.jpg" alt=""><div class="plate">트리고린</div><p>이름난 작가</p></div>
+      <div class="pt" data-id="masha" style="left:8%;top:38%"><img src="img/cast/masha.jpg" alt=""><div class="plate">마샤</div><p>관리인의 딸</p></div>
+      <div class="pt hero" data-id="treplev" style="left:27%;top:37%"><img src="img/cast/treplev.jpg" alt=""><div class="plate">트레플레프</div><p>작가 지망생 · <b>오늘의 안내자</b></p></div>
+      <div class="pt role-on" data-id="nina" style="left:46%;top:38%"><img src="img/cast/nina.jpg" alt=""><div class="plate">니나</div><p>배우 지망생 · <b>손님 배역</b></p></div>
+      <div class="pt" data-id="medvedenko" style="left:8%;top:76%"><img src="img/cast/medvedenko.jpg" alt=""><div class="plate">메드베덴코</div><p>교사</p></div>
+      <div class="pt" data-id="shamraev" style="left:27%;top:76%"><img src="img/cast/shamraev.jpg" alt=""><div class="plate">샴라예프</div><p>영지 관리인</p></div>
+      <div class="pt" data-id="polina" style="left:46%;top:76%"><img src="img/cast/polina.jpg" alt=""><div class="plate">폴리나</div><p>관리인의 아내</p></div>
+      <div class="pt" data-id="dorn" style="left:65%;top:76%"><img src="img/cast/dorn.jpg" alt=""><div class="plate">도른</div><p>의사</p></div>
+      <div class="relside rv d6">
+        <div class="eyebrow">How to read</div>
+        <div class="lg"><i class="lg-l"></i>가족</div>
+        <div class="lg"><i class="lg-r"></i>사랑 · 짝사랑 (화살표 방향)</div>
+        <div class="rs-box">
+          <div class="lb">오늘의 안내자</div><b>트레플레프</b> — 배우 최웅
+          <div class="lb" style="margin-top:1em">손님이 맡는 배역</div><b>아르카디나</b> · 3막 &nbsp;/&nbsp; <b>니나</b> · 2막
+        </div>
+        <p class="small" style="margin-top:1em">원작을 몰라도 된다. 사랑의 화살표는 대부분 엇갈린다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="입문서 ② 막별 줄거리" data-chapter="02 Work">
+  <div class="pad">
+    <div class="eyebrow rv">입문서 · 5분 갈매기 ②</div>
+    <h2 class="rv d1">원작은 앞으로 흐르고, 이 공연은 거꾸로 걷는다</h2>
+    <p class="lead rv d2" style="margin-top:calc(var(--u)*.8)">체호프 〈갈매기〉 4막 — 손님은 4막의 서재에서 출발해 1막의 첫 무대까지 거슬러 오른다.</p>
+    <div class="acts">
+      <div class="act rv d3" onclick="goTitle('ZONE 3 · 1막')"><div class="ph" style="background-image:url(img/zone3_act1.jpg)"></div><div class="in"><div class="eyebrow">1막 · 첫 무대</div><h4>세계의 영혼</h4><p>호숫가 가설무대에서 트레플레프가 니나를 주인공으로 자신의 극을 올린다. 어머니의 비웃음에 공연은 중단된다.</p></div></div>
+      <div class="act rv d4" onclick="goTitle('ZONE 2 · 2막')"><div class="ph" style="background-image:url(img/zone2_act2.jpg)"></div><div class="in"><div class="eyebrow">2막 · 호숫가 오후</div><h4>죽은 갈매기</h4><p>트레플레프는 쏘아 죽인 갈매기를 니나의 발치에 놓는다. 니나의 마음은 작가 트리고린에게 향한다.</p></div></div>
+      <div class="act rv d5" onclick="goTitle('ZONE 1 · 3막')"><div class="ph" style="background-image:url(img/zone1_act3.jpg)"></div><div class="in"><div class="eyebrow">3막 · 떠나는 날</div><h4>붕대와 메달</h4><p>머리에 붕대를 감은 아들과 그 붕대를 갈아 주는 어머니. 니나는 트리고린에게 메달을 건넨다.</p></div></div>
+      <div class="act rv d6" onclick="goTitle('ZONE 0 · 4막')"><div class="ph" style="background-image:url(img/zone0_study.jpg)"></div><div class="in"><div class="eyebrow">4막 · 2년 뒤 서재</div><h4>돌아온 갈매기</h4><p>비 오는 밤, 니나가 잠시 돌아왔다 다시 떠난다. 트레플레프는 원고를 찢고 방을 나선다.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="전시 · 동선이 곧 시간이다" data-chapter="02 Work">
+  <div class="pad">
+    <div class="eyebrow rv">02 — Exhibition · Space Plan</div>
+    <h2 class="rv d1">동선이 곧 시간이다</h2>
+    <p class="lead rv d2" style="margin-top:calc(var(--u)*.8)">로비는 집 밖, 서재는 회귀와 귀환의 장소. 나머지 세 구역은 가족·사랑·예술의 기억.</p>
+    <div class="maphead small rv d2">30평 가정 · 구역은 가벽 대신<br>검은 방염 천과 와이어로 나눈다</div>
+    <div class="fplan">
+      <svg viewBox="30 8 880 330" preserveAspectRatio="xMidYMid meet">
+        <defs><marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#a8814f"/></marker>
+          <filter id="glow"><feGaussianBlur stdDeviation="4"/></filter></defs>
+        <g class="walls">
+          <path d="M160 205 V20 H900 V300 H160 V240"/>
+          <path d="M515 20 V62 M515 104 V152"/>
+          <path d="M160 152 H405 M455 152 H750 M800 152 H900"/>
+        </g>
+        <g class="fz" style="--d:.2s" onclick="goTitle('ZONE 1 · 3막')"><rect x="175" y="35" width="325" height="104" fill="#e9e0d2"/>
+          <text x="337" y="74" class="t1">1구역 · 3막  떠나는 날</text><text x="337" y="100" class="t2">여행 가방 · 붕대 설치</text><text x="337" y="122" class="t3">아르카디나 역 · 사랑과 인정</text></g>
+        <g class="fz" style="--d:.35s" onclick="goTitle('ZONE 2 · 2막')"><rect x="530" y="35" width="355" height="104" fill="#dbe3e6"/>
+          <text x="707" y="74" class="t1">2구역 · 2막  호숫가 오후</text><text x="707" y="100" class="t2">호수 프린트 걸개 · 갈매기 오브제</text><text x="707" y="122" class="t3">니나 역 · 이해와 위로</text></g>
+        <g class="fz" style="--d:.05s" onclick="goTitle('ZONE 0 · 4막')"><rect x="175" y="168" width="440" height="118" fill="#ece2cc"/>
+          <text x="395" y="198" class="t1">0구역 · 4막  서재</text><text x="395" y="222" class="t2">회귀의 시작 · 마지막 독백과 퇴장</text>
+          <rect x="345" y="232" width="100" height="24" fill="#d9caa8"/><text x="395" y="249" class="t2">책상 · 원고</text>
+          <line x1="190" y1="268" x2="600" y2="268" stroke="#b9ab90"/><text x="395" y="283" class="t3" style="font-size:11px">문장의 벽 · 공연 후 자유 교류</text></g>
+        <g class="fz" style="--d:.5s" onclick="goTitle('ZONE 3 · 1막')"><rect x="680" y="168" width="205" height="118" fill="#e2e0e8"/>
+          <text x="782" y="200" class="t1">3구역 · 1막</text><text x="782" y="222" class="t1">첫 무대</text><text x="782" y="248" class="t2">달 · 가설무대</text><text x="782" y="270" class="t3">관객 공동 창작 · 극중극</text></g>
+        <g class="fz lob" style="--d:0s" onclick="goTitle('LOBBY')"><rect x="48" y="186" width="96" height="74" fill="transparent"/>
+          <text x="96" y="207" class="t1">로비</text><text x="96" y="230" class="t3">집 밖 · 니나</text><text x="96" y="250" class="t3">프롤로그</text></g>
+        <g class="arw">
+          <path style="--d:1.0s" d="M136 222 H178" marker-end="url(#fa)"/>
+          <path style="--d:1.35s" d="M430 175 V132" marker-end="url(#fa)"/>
+          <path style="--d:1.7s" d="M478 87 H556" marker-end="url(#fa)"/>
+          <path style="--d:2.05s" d="M782 125 V180" marker-end="url(#fa)"/>
+          <path style="--d:2.4s" d="M690 238 H608" marker-end="url(#fa)"/>
+          <text x="650" y="228" class="t4">엔딩</text>
+        </g>
+        <circle class="walker" r="7" fill="#d9b47e" filter="url(#glow)"><animateMotion dur="10s" repeatCount="indefinite" path="M96 222 H300 L430 200 V90 H700 L782 110 V230 H560 L395 240"/></circle>
+        <circle class="walker" r="3.5" fill="#fff6e6"><animateMotion dur="10s" repeatCount="indefinite" path="M96 222 H300 L430 200 V90 H700 L782 110 V230 H560 L395 240"/></circle>
+      </svg>
+      <div class="route">
+        <span style="transition-delay:.9s">로비</span><em style="transition-delay:1s">→</em><span style="transition-delay:1.1s">서재</span><em style="transition-delay:1.2s">→</em><span style="transition-delay:1.3s">3막</span><em style="transition-delay:1.4s">→</em><span style="transition-delay:1.5s">2막</span><em style="transition-delay:1.6s">→</em><span style="transition-delay:1.7s">1막</span><em style="transition-delay:1.8s">→</em><span class="last" style="transition-delay:1.9s">서재</span>
+        <small class="small" style="margin-left:auto">종료 후 전 구역 자유 촬영<span class="screen-only"> · 구역을 누르면 그 방으로</span></small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="극작 · 결말은 하나" data-chapter="02 Work">
+  <div class="pad">
+    <div class="eyebrow rv">02 — Dramaturgy</div>
+    <h2 class="rv d1">결말은 하나, 과정은 매회 다르다</h2>
+    <p class="lead rv d2" style="margin-top:calc(var(--u)*.8)">정해진 대본과 선택형 즉흥을 결합한다. 관객의 반응은 장면에 반영하되 운명을 채점하지 않는다.</p>
+    <div class="drama">
+      <div class="card rv d3"><div class="eyebrow">3막 / 가족</div><h4>아르카디나</h4><p>정해진 대사 후 선택 문장 또는 자신의 말. 배우가 반응을 받아 관계를 탐색한다.</p></div>
+      <div class="card rv d4"><div class="eyebrow">2막 / 사랑</div><h4>니나</h4><p>정해진 대사 후 선택 문장 또는 자신의 말. 이해와 위로의 가능성을 탐색한다.</p></div>
+      <div class="card rv d5"><div class="eyebrow">1막 / 예술</div><h4>공동 극중극</h4><p>배우가 극중극을 멈추고 관객에게 감정·기억의 문장을 건넨다. 목소리를 이어 하나의 극을 완성한다.</p></div>
+      <div class="card hl rv d6"><div class="eyebrow" style="color:var(--gold2)">엔딩 / 귀환</div><h4>하나의 결말</h4><p>니나는 떠나고 트레플레프는 새 원고를 펼친다. 엔딩 음악과 퇴장으로 극을 닫는다.</p></div>
+    </div>
+    <div class="principle rv d7"><b>참여 원칙</b><span>낭독·즉흥·관찰 모두 자율. 침묵하거나 거절해도 배우가 장면을 이어간다.</span></div>
+  </div>
+</section>
+
+<section class="slide dark" data-title="이제, 집 안으로" data-chapter="02 Work" data-fx="rain" style="background:#06070a">
+  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+    <div class="eyebrow rv">Docent Performance · 50 min</div>
+    <h2 class="line-in serif" style="font-weight:300;font-size:calc(var(--u)*4.6);line-height:1.45;margin-top:calc(var(--u)*2.4)">
+      <span><i>관객이 점차</i></span><span><i style="transition-delay:.18s">배우가 되는 50분</i></span></h2>
+    <p class="lead rv d5" style="margin-top:calc(var(--u)*2.4)">비 오는 밤, 로비에서 시작합니다.<br>지금부터 손님은 이 집의 사람입니다.</p>
+    <p class="small rv d7" style="margin-top:calc(var(--u)*3)">사전 전시 30분 별도 · 이동 포함 50분 · 커튼콜 5분 및 교류 15분 별도</p>
+  </div>
+</section>
+
+<!-- ===== ROOMS ===== -->
+<section class="slide room dark" data-title="LOBBY" data-chapter="공연 · 로비" data-fx="rain" data-room="0">
+  <div class="ph" style="background-image:url(img/lobby.jpg)"></div>
+  <div class="fx-layer"><div class="doorlight"></div></div>
+  <div class="shade"></div>
+  <div class="routebar"></div>
+  <div class="head">
+    <div class="zk rv">LOBBY · PROLOGUE · 집 밖</div>
+    <h2 class="line-in"><span><i>니나가 떠난 밤</i></span></h2>
+    <div class="tag rv d3">빗소리 속, 홀로 선 문틀. 공연은 집 밖에서 시작된다.</div>
+    <div class="min rv d4"><span class="count" data-to="5">0</span>분 <small>로비</small></div>
+  </div>
+  <div class="cap">공간 연출 참고 이미지</div>
+  <div class="panel" data-step="1">
+    <div class="ptitle">이 방에서는</div>
+    <div class="it"><div class="lb">전시 구성</div><div class="tx">홀로 선 문틀 · 창 프린트 걸개<br>빗소리 · 니나의 녹음 대사</div></div>
+    <div class="it"><div class="lb">공연 장면</div><div class="tx"><b>마지막 만남과 비극의 암시.</b> 스태프가 관객을 모은다. 니나의 녹음 대사와 독백, 음향으로 비극을 암시한다.</div></div>
+    <div class="it"><div class="lb">손님의 자리</div><div class="tx">아직은 집 밖의 손님. 서재로 이동하며 회귀가 시작된다.</div></div>
+    <div class="it"><div class="lb">원작에서는 · 4막</div><div class="tx orig">2년 만에 돌아온 니나가 트레플레프를 만나고, 다시 빗속으로 떠난다.</div></div>
+  </div>
+</section>
+
+<section class="slide room dark" data-title="ZONE 0 · 4막" data-chapter="공연 · 서재" data-fx="dust" data-room="1">
+  <div class="ph" style="background-image:url(img/zone0_study.jpg)"></div>
+  <div class="fx-layer"><div class="lampglow" style="left:43%;top:42%"></div></div>
+  <div class="shade"></div>
+  <div class="routebar"></div>
+  <div class="head">
+    <div class="zk rv">ZONE 0 · 4막 · 서재</div>
+    <h2 class="line-in"><span><i>2년 뒤 서재</i></span></h2>
+    <div class="tag rv d3">찢긴 원고 사이에서 트레플레프가 깨어난다.<br>그리고 손님을 발견한다.</div>
+    <div class="min rv d4"><span class="count" data-to="5">0</span>분 <small>서재</small></div>
+  </div>
+  <div class="cap">공간 연출 참고 이미지</div>
+  <div class="panel" data-step="1">
+    <div class="ptitle">이 방에서는</div>
+    <div class="it"><div class="lb">전시 구성</div><div class="tx">비 오는 창 · 니나가 떠난 문<br>찢긴 원고 · 책상 · 문장의 벽</div></div>
+    <div class="it"><div class="lb">공연 장면</div><div class="tx"><b>회귀의 시작.</b> 트레플레프가 깨어나 관객을 발견하고 함께 과거로 향한다.</div></div>
+    <div class="it"><div class="lb">손님의 자리</div><div class="tx">기억 속으로 함께 들어가는 사람. 이 방은 마지막에 다시 돌아오는 곳이기도 하다.</div></div>
+    <div class="it"><div class="lb">원작에서는 · 4막</div><div class="tx orig">작가가 되었지만 여전히 형식을 고민하는 트레플레프의 방.</div></div>
+  </div>
+</section>
+
+<section class="slide room dark" data-title="ZONE 1 · 3막" data-chapter="공연 · 3막" data-fx="dust" data-room="2">
+  <div class="ph" style="background-image:url(img/zone1_act3.jpg)"></div>
+  <div class="fx-layer"><div class="sway"></div></div>
+  <div class="shade"></div>
+  <div class="routebar"></div>
+  <div class="head">
+    <div class="zk rv">ZONE 1 · 3막 · 가족</div>
+    <h2 class="line-in"><span><i>떠나는 날</i></span></h2>
+    <div class="tag rv d3">여행 가방과 흰 붕대. 어머니와 아들,<br>사랑과 인정의 기억.</div>
+    <div class="min rv d4"><span class="count" data-to="10">0</span>분 <small>3막</small></div>
+  </div>
+  <div class="cap">공간 연출 참고 이미지</div>
+  <div class="panel" data-step="1">
+    <div class="ptitle">이 방에서는</div>
+    <div class="it"><div class="lb">전시 구성</div><div class="tx">붕대 감는 손 · 니나의 메달<br>여행 가방과 흰 붕대 설치</div></div>
+    <div class="it"><div class="lb">공연 장면</div><div class="tx"><b>어머니와 아들의 관계 회복.</b> 아르카디나 자원자에게 대본 제공. 갈등 재현 후 관계 회복을 시도한다.</div></div>
+    <div class="it"><div class="lb">손님의 자리</div><div class="tx"><span class="role">아르카디나 역</span>정해진 대사 후 선택 문장 또는 자신의 말. 배우가 반응을 받아 관계를 탐색한다.</div></div>
+    <div class="it"><div class="lb">원작에서는 · 3막</div><div class="tx orig">어머니가 아들의 머리에 붕대를 갈아 주다 다툼이 벌어지고, 어머니는 떠날 채비를 한다.</div></div>
+  </div>
+</section>
+
+<section class="slide room dark" data-title="ZONE 2 · 2막" data-chapter="공연 · 2막" data-fx="none" data-room="3">
+  <div class="ph" style="background-image:url(img/zone2_act2.jpg)"></div>
+  <div class="fx-layer"><div class="mist"></div>
+    <svg class="gull" viewBox="0 0 60 24"><path d="M2 14 Q16 2 30 14 Q44 2 58 14"/></svg></div>
+  <div class="shade"></div>
+  <div class="routebar"></div>
+  <div class="head">
+    <div class="zk rv">ZONE 2 · 2막 · 사랑</div>
+    <h2 class="line-in"><span><i>호숫가 오후</i></span></h2>
+    <div class="tag rv d3">호수와 갈매기의 기억.<br>니나와 나누는 이해와 위로.</div>
+    <div class="min rv d4"><span class="count" data-to="10">0</span>분 <small>2막</small></div>
+  </div>
+  <div class="cap">공간 연출 참고 이미지</div>
+  <div class="panel" data-step="1">
+    <div class="ptitle">이 방에서는</div>
+    <div class="it"><div class="lb">전시 구성</div><div class="tx">호수 이미지 · 갈매기의 기억<br>호수 프린트 걸개 · 갈매기 오브제</div></div>
+    <div class="it"><div class="lb">공연 장면</div><div class="tx"><b>니나와의 이해와 위로.</b> 니나 자원자와 대화. 사랑의 강요가 아닌 이해와 위로를 탐색한다.</div></div>
+    <div class="it"><div class="lb">손님의 자리</div><div class="tx"><span class="role">니나 역</span>정해진 대사 후 선택 문장 또는 자신의 말. 이해와 위로의 가능성을 탐색한다.</div></div>
+    <div class="it"><div class="lb">원작에서는 · 2막</div><div class="tx orig">트레플레프가 쏘아 죽인 갈매기를 니나의 발치에 놓는다.</div></div>
+  </div>
+</section>
+
+<section class="slide room dark" data-title="ZONE 3 · 1막" data-chapter="공연 · 1막" data-fx="dust" data-room="4">
+  <div class="ph" style="background-image:url(img/zone3_act1.jpg)"></div>
+  <div class="fx-layer"><div class="moonglow"></div></div>
+  <div class="shade"></div>
+  <div class="routebar"></div>
+  <div class="head">
+    <div class="zk rv">ZONE 3 · 1막 · 예술</div>
+    <h2 class="line-in"><span><i>첫 무대</i></span></h2>
+    <div class="tag rv d3">달과 가설무대. 멈춰 버린 극중극을<br>손님의 목소리로 다시 쓴다.</div>
+    <div class="min rv d4"><span class="count" data-to="15">0</span>분 <small>1막</small></div>
+  </div>
+  <div class="cap">공간 연출 참고 이미지</div>
+  <div class="panel" data-step="1">
+    <div class="ptitle">이 방에서는</div>
+    <div class="it"><div class="lb">전시 구성</div><div class="tx">가설무대 · 달 이미지<br>반투명 천과 달빛</div></div>
+    <div class="it"><div class="lb">공연 장면</div><div class="tx"><b>세계의 영혼 · 공동 극중극.</b> 녹음된 극중극을 멈추고 관객의 목소리로 새로운 연극을 완성한다.</div></div>
+    <div class="it"><div class="lb">손님의 자리</div><div class="tx"><span class="role">공동 창작자</span>배우가 극중극을 멈추고 관객에게 감정·기억의 문장을 건넨다. 목소리를 이어 하나의 극을 완성한다.</div></div>
+    <div class="it"><div class="lb">원작에서는 · 1막</div><div class="tx orig">호숫가 가설무대의 극중극 〈세계의 영혼〉. 어머니의 조롱에 공연은 멈춘다.</div></div>
+  </div>
+</section>
+
+<section class="slide room dark" data-title="ZONE 0 · 귀환" data-chapter="공연 · 서재 귀환" data-fx="papers" data-room="5">
+  <div class="ph" style="background-image:url(img/zone0_study.jpg);background-position:30% center;filter:sepia(.25)"></div>
+  <div class="fx-layer"><div class="lampglow" style="left:43%;top:42%"></div></div>
+  <div class="shade"></div>
+  <div class="routebar"></div>
+  <div class="head">
+    <div class="zk rv">ZONE 0 · ENDING · 귀환</div>
+    <h2 class="line-in"><span><i>다시, 서재</i></span></h2>
+    <div class="tag rv d3">니나는 떠나고,<br>트레플레프는 새 원고를 펼친다.</div>
+    <div class="min rv d4"><span class="count" data-to="5">0</span>분 <small>서재</small></div>
+  </div>
+  <div class="cap">공간 연출 참고 이미지</div>
+  <div class="panel" data-step="1">
+    <div class="ptitle">이 방에서는</div>
+    <div class="it"><div class="lb">공연 장면</div><div class="tx"><b>마지막 귀환.</b> 새 원고를 펼친 뒤 엔딩 음악과 함께 퇴장. 스태프가 공연 종료를 안내한다.</div></div>
+    <div class="it"><div class="lb">결말</div><div class="tx">결말은 하나. 과정은 매회 다르다. 점수제 멀티 엔딩 없이, 손님이 함께 만든 과정이 그 회차의 공연이 된다.</div></div>
+    <div class="it"><div class="lb">공연이 끝난 뒤</div><div class="tx">문장의 벽 · 공연 후 자유 교류</div></div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="slide" data-title="50분 한눈에" data-chapter="02 Work">
+  <div class="pad">
+    <div class="eyebrow rv">02 — Docent Performance</div>
+    <h2 class="rv d1">관객이 점차 배우가 되는 50분</h2>
+    <p class="lead rv d2" style="margin-top:calc(var(--u)*.8)">사전 전시 30분 별도 · 이동 포함 50분 · 커튼콜 5분 및 교류 15분 별도</p>
+    <div class="tl">
+      <div class="seg" style="flex:7;transition-delay:.3s" onclick="goTitle('LOBBY')"><div class="ph" style="background-image:url(img/lobby.jpg)"></div><div class="num">5<small>분</small></div><h5>로비</h5><p>니나의 녹음 대사와 독백, 음향으로 비극을 암시</p></div>
+      <div class="seg" style="flex:7;transition-delay:.45s" onclick="goTitle('ZONE 0 · 4막')"><div class="ph" style="background-image:url(img/zone0_study.jpg)"></div><div class="num">5<small>분</small></div><h5>서재</h5><p>깨어나 관객을 발견, 함께 과거로</p></div>
+      <div class="seg" style="flex:11;transition-delay:.6s" onclick="goTitle('ZONE 1 · 3막')"><div class="ph" style="background-image:url(img/zone1_act3.jpg)"></div><div class="num">10<small>분</small></div><h5>3막 · 아르카디나</h5><p>자원자에게 대본 제공. 갈등 재현 후 관계 회복</p></div>
+      <div class="seg" style="flex:11;transition-delay:.75s" onclick="goTitle('ZONE 2 · 2막')"><div class="ph" style="background-image:url(img/zone2_act2.jpg)"></div><div class="num">10<small>분</small></div><h5>2막 · 니나</h5><p>사랑의 강요가 아닌 이해와 위로를 탐색</p></div>
+      <div class="seg" style="flex:15;transition-delay:.9s" onclick="goTitle('ZONE 3 · 1막')"><div class="ph" style="background-image:url(img/zone3_act1.jpg)"></div><div class="num">15<small>분</small></div><h5>1막 · 공동 극중극</h5><p>녹음된 극중극을 멈추고 관객의 목소리로 새로운 연극을 완성</p></div>
+      <div class="seg" style="flex:7;transition-delay:1.05s" onclick="goTitle('ZONE 0 · 귀환')"><div class="ph" style="background-image:url(img/zone0_study.jpg)"></div><div class="num">5<small>분</small></div><h5>서재</h5><p>새 원고, 엔딩 음악과 퇴장</p></div>
+    </div>
+    <div class="tlscale rv d6"><span>시작</span><span>이동 포함 50분 · 결말은 하나</span></div>
+  </div>
+</section>
+
+<section class="slide dark" data-title="애프터 스테이지" data-chapter="02 Work" data-fx="dust">
+  <div class="pad">
+    <div class="eyebrow rv">02 — After Stage</div>
+    <h2 class="rv d1" style="font-family:var(--serif);font-weight:300;font-size:calc(var(--u)*3.4)">공연이 끝나면 배우와 관객의<br>관계도 끝나야 할까?</h2>
+    <p class="lead rv d2" style="margin-top:calc(var(--u)*1.2)">전시 관람객으로 들어와, 배우가 되어 인사하고, 함께 작품을 만든 사람으로 돌아간다.</p>
+    <div class="steps">
+      <div class="st rv d3"><div class="eyebrow">Finale / 퇴장</div><p>새 원고를 펼치고 엔딩 음악과 함께 퇴장. 5초의 여백 뒤 스태프가 공식 종료를 안내한다.</p></div>
+      <div class="st hot rv d4"><div class="eyebrow">Curtain Call</div><p>배우 트레플레프 재등장. 상대역과 공동 창작 관객에게 박수를 보내고 자율적으로 함께 인사한다.</p></div>
+      <div class="st rv d5"><div class="eyebrow">Cast Photo</div><p>희망자만 출연진 기념사진 촬영. 촬영 및 공개 동의는 별도로 받는다.</p></div>
+      <div class="st hot rv d6"><div class="eyebrow">After Stage / 15분</div><p>배우가 전시장을 돌며 자연스럽게 대화. 각 무대에서 자유 촬영, 문장의 벽 작성.</p></div>
+      <div class="st rv d7"><div class="eyebrow">자유 퇴장</div><p>사진·대화·기록은 모두 선택 사항. 별도 종료 행사 없이 자유롭게 퇴장한다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CH3 -->
+<section class="slide chapter dark" data-title="3. Audience — 관객과 공간" data-chapter="03 Audience" data-fx="dust">
+  <div class="bgimg" style="background-image:url(img/zone2_act2.jpg)"></div>
+  <div class="bigno">3</div>
+  <div class="ct">
+    <div class="eyebrow rv">Chapter 03</div>
+    <div class="en rv d1" style="margin-top:calc(var(--u)*1.4)">Audience</div>
+    <h2 class="rv d2">관객과 공간</h2>
+    <p class="rv d3">누구를 맞이하는가. 무대에 서 본 적 없는 연극 애호가,<br>그들의 경험을 공연 전·중·후로 설계한 방식, 그리고 공간.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="페르소나" data-chapter="03 Audience">
+  <div class="pad">
+    <div class="eyebrow rv">03 — Persona</div>
+    <h2 class="rv d1">무대에 서 본 적 없는 연극 애호가</h2>
+    <p class="lead rv d2" style="margin-top:calc(var(--u)*.8)">연기 경험이 없어도 참여할 수 있다. 자원자에게만 배역을 배정한다.</p>
+    <div class="pgrid">
+      <div class="pc rv d3"><div class="ic"><svg viewBox="0 0 64 64"><path class="bd" d="M12 64c1-13 9-20 20-20s19 7 20 20z"/><circle class="hd" cx="32" cy="27" r="11"/><path class="hr" d="M21 26c0-9 5-14 11-14s11 5 11 13c-3-4-7-6-11-6s-8 3-11 7z"/><g class="bg"><circle cx="51" cy="51" r="10"/></g><path class="sym" d="M45 47h12v3a2 2 0 0 0 0 4v3H45v-3a2 2 0 0 0 0-4z"/></svg></div><div class="pt-x"><h4>객석에서만 본 사람 <span class="ptag">상대역 도전</span></h4><p class="sub">배우와 마주 서고 싶은 관객 · 짧은 대본과 선택 대사</p><p class="more">한 해 스무 편 넘게 공연을 보는 30대 직장인. 커튼콜에 박수만 쳐 왔다. 짧은 대본과 선택 대사가 손에 있으니, 처음으로 배우와 마주 서서 아르카디나나 니나가 되어 본다.</p></div></div>
+      <div class="pc rv d4"><div class="ic"><svg viewBox="0 0 64 64"><path class="bd" d="M12 64c1-13 9-20 20-20s19 7 20 20z"/><circle class="hd" cx="32" cy="27" r="11"/><path class="hr" d="M20 29c0-11 5-17 12-17s12 6 12 17v13c-2 0-4-1-5-3 1-3 1-7 1-10-3-2-6-5-8-9-2 4-5 7-9 9 0 3 0 7 1 10-1 2-3 3-5 3z"/><g class="bg"><circle cx="51" cy="51" r="10"/></g><path class="sym" d="M51 57s-6-3.6-6-7.5A3 3 0 0 1 51 48a3 3 0 0 1 6 1.5c0 3.9-6 7.5-6 7.5z"/></svg></div><div class="pt-x"><h4>마음속에만 품어 온 사람 <span class="ptag">공동 창작</span></h4><p class="sub">원작을 몰라도 되는 입문서 · 자율 즉흥</p><p class="more">학창 시절 무대를 꿈꿨지만 한 번도 서 보지 못한 20대. 원작은 몰라도 5분 입문서로 따라잡고, 1막 극중극에서 자기 문장 하나를 소리 내어 말해 본다.</p></div></div>
+      <div class="pc rv d5"><div class="ic"><svg viewBox="0 0 64 64"><path class="bd" d="M12 64c1-13 9-20 20-20s19 7 20 20z"/><circle class="hd" cx="32" cy="27" r="11"/><path class="hr" d="M20.5 25c1-8 5.5-12 11.5-12s10.5 4 11.5 12z"/><path class="hr" d="M36 24h12c0 2-2 3.2-4 3.2h-8z"/><g class="bg"><circle cx="51" cy="51" r="10"/></g><path class="sym" d="M44 48h3l1.5-2h5l1.5 2h3v9H44z"/><circle cx="51" cy="52.5" r="2.4" fill="#fff"/></svg></div><div class="pt-x"><h4>체험 수집가 <span class="ptag">전 과정 체험</span></h4><p class="sub">전시에서 공연으로 이어지는 경험</p><p class="more">이머시브 공연과 전시를 찾아다니며 후기를 남기는 20~30대. 사전 전시로 세계를 익히고 공연에 들어가, 끝난 뒤엔 무대 촬영과 문장의 벽으로 기록을 남긴다.</p></div></div>
+      <div class="pc rv d6"><div class="ic"><svg viewBox="0 0 64 64"><g transform="translate(-10 4) scale(.86)" opacity=".5"><path class="bd" d="M12 64c1-13 9-20 20-20s19 7 20 20z"/><circle class="hd" cx="32" cy="27" r="11"/><path class="hr" d="M20 29c0-11 5-17 12-17s12 6 12 17v13c-2 0-4-1-5-3 1-3 1-7 1-10-3-2-6-5-8-9-2 4-5 7-9 9 0 3 0 7 1 10-1 2-3 3-5 3z"/></g><g transform="translate(6 0)"><path class="bd" d="M12 64c1-13 9-20 20-20s19 7 20 20z"/><circle class="hd" cx="32" cy="27" r="11"/><path class="hr" d="M21 26c0-9 5-14 11-14s11 5 11 13c-3-4-7-6-11-6s-8 3-11 7z"/></g><g class="bg"><circle cx="51" cy="51" r="10"/></g><path class="sym" d="M43.5 52c2-3.5 4.5-5 7.5-5s5.5 1.5 7.5 5c-2 3.5-4.5 5-7.5 5s-5.5-1.5-7.5-5z"/><circle cx="51" cy="52" r="2" fill="#fff"/></svg></div><div class="pt-x"><h4>따라온 동행인 <span class="ptag">지켜보는 손님</span></h4><p class="sub">관찰만 해도 되는 자리 · 공동 극중극 참여도 선택</p><p class="more">연극을 좋아하는 친구를 따라온 사람. 무대에 설 생각은 없다. 지켜보는 손님 자리에서 장면을 보다가, 마음이 생기면 공동 극중극에 한마디만 보탠다.</p></div></div>
+    </div>
+    <i class="stepmark" data-step="1"></i>
+    <p class="small rv d7 screen-only" style="margin-top:calc(var(--u)*1.4)">카드에 마우스를 올리면 페르소나가 펼쳐진다 · → 키로 한꺼번에 펼치기</p>
+  </div>
+</section>
+
+<section class="slide" data-title="관객 여정" data-chapter="03 Audience">
+  <div class="pad">
+    <div class="eyebrow rv">03 — Audience Journey</div>
+    <h2 class="rv d1">관객에서 상대역으로, 상대역에서 공동 창작자로</h2>
+    <p class="lead rv d2" style="margin-top:calc(var(--u)*.8)">공연 전·중·후의 경험을 하나의 흐름으로 설계한다.</p>
+    <div class="who rv d2"><span>관객</span><i></i><span>상대역</span><i></i><span style="color:var(--gold)">공동 창작자</span></div>
+    <div class="jr">
+      <div class="bar2"></div>
+      <div class="rv d3"><div class="en">Before</div><div class="sub">공연 전</div><p>입문서<br>참여 강도 선택<br>소재 및 이동 안내<br>사전 전시</p></div>
+      <div class="rv d4"><div class="en">During</div><div class="sub">시작</div><p>로비 프롤로그<br>→ 서재에서 관객 발견</p></div>
+      <div class="rv d5"><div class="en">During</div><div class="sub">심화</div><p>어머니와 니나의 배역 자원<br>→ 선택형 즉흥<br>→ 공동 극중극</p></div>
+      <div class="rv d6"><div class="en">After</div><div class="sub">공연 후</div><p>공동 커튼콜<br>→ 희망자 기념사진<br>→ 자유 대화·무대 촬영·문장의 벽<br>→ 자유 퇴장</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="하루 운영" data-chapter="03 Audience">
+  <div class="pad">
+    <div class="eyebrow rv">03 — Space</div>
+    <h2 class="rv d1">하루 세 회, 전환 시간을 확보한다</h2>
+    <p class="lead rv d2" style="margin-top:calc(var(--u)*.8)">일반 전시 하루 165분. 수용 인원 및 가격은 사전 테스트 후 확정.</p>
+    <div class="day" id="day"></div>
+    <div class="hours" id="hours"></div>
+    <div class="legend rv d4"><span><i style="background:var(--sand)"></i>일반 전시</span><span><i style="background:#3b3a3a"></i>사전 전시</span><span><i style="background:var(--ink)"></i>도슨트 공연</span><span><i style="background:repeating-linear-gradient(45deg,#e6e0d5 0 4px,#ddd6ca 4px 8px)"></i>정리 · 휴식</span></div>
+    <div class="sched">
+      <div class="rv d5"><div class="num">13:00</div><p>12:30–14:10 사전 전시 + 13시 공연<br>14:10–14:30 휴식</p></div>
+      <div class="rv d6"><div class="num">16:00</div><p>15:30–17:10 사전 전시 + 16시 공연<br>17:10–17:30 휴식</p></div>
+      <div class="rv d7"><div class="num">19:00</div><p>18:30–20:10 사전 전시 + 19시 공연<br>이후 마감</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CH4 -->
+<section class="slide chapter dark" data-title="4. Execution — 실행" data-chapter="04 Execution" data-fx="dust">
+  <div class="bgimg" style="background-image:url(img/zone1_act3.jpg)"></div>
+  <div class="bigno">4</div>
+  <div class="ct">
+    <div class="eyebrow rv">Chapter 04</div>
+    <div class="en rv d1" style="margin-top:calc(var(--u)*1.4)">Execution</div>
+    <h2 class="rv d2">실행</h2>
+    <p class="rv d3">크라우드펀딩으로 관객을 먼저 만나고,<br>그 결과로 제작을 확정한다.</p>
+  </div>
+</section>
+
+<section class="slide dark" data-title="크라우드펀딩이 곧 예매다" data-chapter="04 Execution">
+  <div class="pad">
+    <div class="eyebrow rv">04 — Marketing · Audience Development</div>
+    <h2 class="rv d1">크라우드펀딩이 곧 예매다</h2>
+    <p class="lead rv d2" style="margin-top:calc(var(--u)*.8)">티켓을 따로 팔지 않는다. 펀딩에 참여하는 것이 곧 예매다.</p>
+    <div class="three" style="margin-top:calc(var(--u)*3)">
+      <div class="card rv d3"><div class="eyebrow">01</div><h4>관객을 먼저 만난다</h4><p>공연을 올리기 전에 누가, 얼마나 오는지 확인한다. 펀딩 페이지가 첫 홍보물이 된다.</p></div>
+      <div class="card rv d4"><div class="eyebrow">02</div><h4>결과로 제작을 정한다</h4><p>모인 만큼 규모를 정한다. 재원이 부족하면 축소하거나 연기하고, 후원금은 돌려준다.</p></div>
+      <div class="card rv d5"><div class="eyebrow">03</div><h4>후원자가 첫 관객이 된다</h4><p>한 줄 후원자의 문장은 전시장 문장의 벽에 걸린다. 공연 전부터 작품에 참여하는 셈이다.</p></div>
+    </div>
+    <div class="kpis">
+      <div class="rv d6"><div class="num"><span class="count" data-to="72">0</span><small>석</small></div><p>이틀간 도슨트 공연 좌석</p></div>
+      <div class="rv d7"><div class="num"><span class="count" data-to="15000" data-comma="1">0</span><small>원</small></div><p>공연 정가 · 펀딩 예매 14,000원</p></div>
+      <div class="rv d8"><div class="num"><span class="count" data-to="85">0</span><small>%</small></div><p>공연 판매율 목표</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="리워드 · 가격" data-chapter="04 Execution">
+  <div class="pad">
+    <div class="eyebrow rv">04 — Crowdfunding</div>
+    <h2 class="rv d1">전시는 무료, 공연은 정가 15,000원</h2>
+    <p class="lead rv d2" style="margin-top:calc(var(--u)*.8)">전시만 보고 가는 관객은 무료. 굿즈는 별도 선택 구매.</p>
+    <div class="tiers">
+      <div class="tier rv d3"><div class="pr">0<small>원</small></div><h4>무료 전시 · 누구나</h4><p>전시 관람, 오디오 가이드, 리플렛</p></div>
+      <div class="tier main rv d4"><span class="badge" style="color:var(--gold2)">펀딩가</span><div class="pr">14,000<small>원</small></div><h4>이 집의 손님</h4><p>도슨트 공연, 배역 명찰</p></div>
+      <div class="tier rv d5"><div class="pr">26,000<small>원</small></div><h4>두 사람의 저녁</h4><p>공연권 2매</p></div>
+      <div class="tier rv d6"><div class="pr">60,000<small>원</small></div><h4>후원자</h4><p>공연권, 아트 프린트, 크레딧</p></div>
+      <div class="tier rv d7"><div class="pr">10,000<small>원</small></div><h4>한 줄 후원</h4><p>문장 기록과 엽서</p></div>
+      <div class="tier rv d8"><span class="badge">정가</span><div class="pr">15,000<small>원</small></div><h4>현장 예매</h4><p>잔여석에 한해 현장에서 공연권 구매</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="예산 · 수입" data-chapter="04 Execution">
+  <div class="pad">
+    <div class="eyebrow rv">04 — Budget · Revenue</div>
+    <h2 class="rv d1">수익보다 작품과 기록을 남기는 쇼케이스</h2>
+    <p class="lead rv d2" style="margin-top:calc(var(--u)*.8)">개인전처럼 운영한다. 전시는 무료, 스태프는 공연 시간에만, 설치는 프린트와 천으로.</p>
+    <div class="bud">
+      <div class="rv d3">
+        <h4><span>지출 · 총예산</span><span class="num"><span class="count" data-to="483.5" data-dec="1">0</span><small>만 원</small></span></h4>
+        <div class="bi"><span>공간 대관 · 설치 반나절</span><span class="b"><i data-w="134.5"></i></span><span class="v">134.5만</span></div>
+        <div class="bi"><span>공연일 스태프 사례비</span><span class="b"><i data-w="30"></i></span><span class="v">30만</span></div>
+        <div class="bi"><span>입문서·홍보·저작권</span><span class="b"><i data-w="95"></i></span><span class="v">95만</span></div>
+        <div class="bi"><span>프린트·걸개·소품</span><span class="b"><i data-w="70"></i></span><span class="v">70만</span></div>
+        <div class="bi"><span>운영·수수료·굿즈</span><span class="b"><i data-w="70"></i></span><span class="v">70만</span></div>
+        <div class="bi"><span>공간 구획 · 검은 방염 천</span><span class="b"><i data-w="40"></i></span><span class="v">40만</span></div>
+        <div class="bi"><span>예비비 10%</span><span class="b"><i data-w="44"></i></span><span class="v">44만</span></div>
+      </div>
+      <div class="rv d4">
+        <h4><span>외부 재원</span><span class="num"><span class="count" data-to="495.4" data-dec="1">0</span><small>만 원</small></span></h4>
+        <div class="bi in"><span>지원금</span><span class="b"><i data-w="300"></i></span><span class="v">300만</span></div>
+        <div class="bi in"><span>공연 61석 × 펀딩가 14,000원</span><span class="b"><i data-w="85.4"></i></span><span class="v">85.4만</span></div>
+        <div class="bi in"><span>한 줄 후원 80명</span><span class="b"><i data-w="80"></i></span><span class="v">80만</span></div>
+        <div class="bi in"><span>현장 굿즈</span><span class="b"><i data-w="30"></i></span><span class="v">30만</span></div>
+        <div class="bi in"><span>전시 관람</span><span class="b"><i data-w="0"></i></span><span class="v">무료</span></div>
+        <div class="left"><span>남는 금액 · 기록 영상과 다음 무대 준비금으로</span><span class="num"><span class="count" data-to="11.9" data-dec="1">0</span>만 원</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="제작 · 기대 효과" data-chapter="04 Execution">
+  <div class="pad">
+    <div class="eyebrow rv">04 — Production · Impact</div>
+    <h2 class="rv d1">작게 올리고, 관객 반응으로 다음을 정한다</h2>
+    <div class="prod">
+      <div class="rv d2"><div class="eyebrow">제작</div><h4>배우 1 · 스태프 3</h4><p>매니저 1, OTR 자원활동가 2.<br>공연 시간에만 둔다.</p></div>
+      <div class="rv d3"><div class="eyebrow">일정</div><h4>1월 · 3월 · 4월</h4><p>1월 공간·권리 확보,<br>3월 시연과 펀딩, 4월 공연.</p></div>
+      <div class="rv d4"><div class="eyebrow">안전</div><h4>참여는 언제나 선택</h4><p>예매 전 소재 고지, 자율 퇴장,<br>지켜보기만 하는 자리.</p></div>
+      <div class="rv d5" style="background:var(--ink);color:#eee"><div class="eyebrow" style="color:var(--gold2)">기대 효과</div><h4>경험과 다음 무대</h4><p style="color:#bdb5a9">관객 반응과 기록물,<br>만족도 4.3점 이상,<br>3개월 안에 순회 협의 1건.</p></div>
+    </div>
+    <div class="cal">
+      <div class="rv d6"><b>2027. 1</b>공간 · 권리 확보</div>
+      <div class="rv d7"><b>2027. 3</b>시연 · 크라우드펀딩</div>
+      <div class="rv d8" style="background:var(--ink);color:#eee;border-color:var(--ink)"><b>2027. 4. 17–18</b>주말 쇼케이스 · 도슨트 공연 6회</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide thanks dark" data-title="Thank You" data-chapter="" data-fx="papers">
+  <div class="bg"></div>
+  <div class="c">
+    <div class="eyebrow rv">Thank You</div>
+    <h2 class="line-in"><span><i>새로운 형식이 필요해요.</i></span><span><i style="transition-delay:.2s">이번에는 여러분과 함께</i></span><span><i style="transition-delay:.4s">처음부터 다시 써 보겠습니다.</i></span></h2>
+    <p class="rv d7">다스비다냐! 다시 만날 날까지. &nbsp;·&nbsp; 최웅</p>
+  </div>
+</section>
+
+</main>
+
+<div class="bar">
+  <span id="chap"></span>
+  <span id="cnt"></span>
+  <span class="btns"><button onclick="prev()" title="이전">‹</button><button onclick="toggleMenu()" title="목차 (M)">☰</button><button onclick="fs()" title="전체화면 (F)">⛶</button><button onclick="next()" title="다음">›</button></span>
+</div>
+<div class="menu" id="menu"><h3>CONTENTS — 원하는 장으로 이동</h3><ol id="menuList"></ol></div>
+
+<script>
+if(location.search.includes('still'))document.documentElement.classList.add('still');
+if(location.search.includes('print'))document.documentElement.classList.add('print');
+if(location.search.includes('pdf'))document.documentElement.classList.add('still','print','pdf');
+const slides=[...document.querySelectorAll('.slide')];
+let cur=0, step=0, lock=false;
+const ROUTE=['로비','서재','3막','2막','1막','서재'];
+
+/* route bars */
+document.querySelectorAll('.room').forEach(r=>{
+  const k=+r.dataset.room, rb=r.querySelector('.routebar');
+  rb.innerHTML=ROUTE.map((n,i)=>`<span class="${i<k?'done':i===k?'now':''}">${n}</span>`).join('<i></i>');
+});
+
+/* schedule */
+(function(){
+  const S=11*60,E=20*60+10,T=E-S, day=document.getElementById('day'), hrs=document.getElementById('hours');
+  const m=t=>{const[a,b]=t.split(':');return a*60+ +b};
+  const B=[['11:00','12:15','g','일반 전시'],['12:15','12:30','c',''],['12:30','13:00','pp','사전'],['13:00','14:10','p','13시 공연'],['14:10','14:30','c',''],
+   ['14:30','15:15','g','일반 전시'],['15:15','15:30','c',''],['15:30','16:00','pp','사전'],['16:00','17:10','p','16시 공연'],['17:10','17:30','c',''],
+   ['17:30','18:15','g','일반 전시'],['18:15','18:30','c',''],['18:30','19:00','pp','사전'],['19:00','20:10','p','19시 공연']];
+  B.forEach((b,i)=>{const d=document.createElement('div');d.className='blk '+b[2];d.style.left=(m(b[0])-S)/T*100+'%';d.style.width=(m(b[1])-m(b[0]))/T*100+'%';d.textContent=b[3];d.style.transitionDelay=(.3+i*.06)+'s';day.appendChild(d)});
+  for(let h=11;h<=20;h++){const s=document.createElement('span');s.style.left=(h*60-S)/T*100+'%';s.textContent=h+':00';hrs.appendChild(s)}
+})();
+
+/* menu */
+const ml=document.getElementById('menuList');
+slides.forEach((s,i)=>{const li=document.createElement('li');if(s.classList.contains('chapter'))li.className='chap';
+  li.innerHTML=`<b>${String(i+1).padStart(2,'0')}</b>${s.dataset.title}`;li.onclick=()=>{toggleMenu();go(i,0)};ml.appendChild(li)});
+function toggleMenu(){document.getElementById('menu').classList.toggle('open')}
+
+function nSteps(s){return s.querySelectorAll('[data-step]').length?Math.max(...[...s.querySelectorAll('[data-step]')].map(e=>+e.dataset.step)):0}
+function applyStep(){
+  const s=slides[cur];
+  s.querySelectorAll('[data-step]').forEach(e=>e.classList.toggle('on',+e.dataset.step<=step));
+  s.classList.toggle('panel-on',step>0);
+  updateBar();
+}
+function go(i,st=0){
+  if(i<0||i>=slides.length)return;
+  const prevS=slides[cur];
+  if(i!==cur){prevS.classList.remove('active');prevS.classList.add('leaving');setTimeout(()=>prevS.classList.remove('leaving'),900)}
+  cur=i;step=st;
+  const s=slides[cur];
+  // restart animations
+  s.classList.remove('active');void s.offsetWidth;s.classList.add('active');
+  s.querySelectorAll('.ph,.bg,.bgimg,.poster,.mind-img').forEach(e=>{e.style.animation='none';void e.offsetWidth;e.style.animation=''});
+  applyStep();
+  runCounts(s);runBars(s);
+  if(s.dataset.rel)drawRel();
+  document.body.classList.toggle('on-dark',s.classList.contains('dark'));
+  setFx(s.dataset.fx||'none');
+  history.replaceState(null,'','#'+(cur+1));
+}
+function updateBar(){
+  const s=slides[cur], n=nSteps(s);
+  document.getElementById('cnt').innerHTML=String(cur+1).padStart(2,'0')+' / '+slides.length+(n&&step<n?'<span class="stepdot"></span>':'');
+  document.getElementById('chap').textContent=(s.dataset.chapter||'').toUpperCase();
+  document.getElementById('prog').style.width=((cur+ (n?step/(n+1):0))/(slides.length-1)*100)+'%';
+}
+function next(){const n=nSteps(slides[cur]);if(step<n){step++;applyStep()}else go(cur+1,0)}
+function prev(){if(step>0){step--;applyStep()}else if(cur>0){go(cur-1,0);step=nSteps(slides[cur]);applyStep()}}
+function goTitle(t){const i=slides.findIndex(s=>s.dataset.title===t);if(i>=0)go(i,0)}
+function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+
+function runCounts(s){
+  s.querySelectorAll('.count').forEach(el=>{
+    const to=+el.dataset.to,dec=+(el.dataset.dec||0),comma=el.dataset.comma,t0=performance.now(),D=1600,delay=400;
+    if(document.documentElement.classList.contains('still')){el.textContent=dec?to.toFixed(dec):(comma?to.toLocaleString('ko-KR'):to);return}
+    el.textContent=dec?(0).toFixed(dec):'0';
+    const f=t=>{let p=Math.min(1,Math.max(0,(t-t0-delay)/D));p=1-Math.pow(1-p,3);let v=to*p;
+      el.textContent=dec?v.toFixed(dec):(comma?Math.round(v).toLocaleString('ko-KR'):Math.round(v));if(p<1&&slides[cur]===s)requestAnimationFrame(f);else if(p>=1)el.textContent=dec?to.toFixed(dec):(comma?to.toLocaleString('ko-KR'):to)};
+    requestAnimationFrame(f);
+  });
+}
+function runBars(s){
+  const bars=s.querySelectorAll('.bi .b i');if(!bars.length)return;
+  bars.forEach(b=>b.style.width='0');
+  setTimeout(()=>bars.forEach((b,i)=>{b.style.transitionDelay=(i*.08)+'s';b.style.width=(+b.dataset.w/300*100)+'%'}),500);
+}
+
+
+/* relation lines */
+const REL=[['sorin','arkadina','fam','남매',0],['arkadina','treplev','fam','어머니 · 아들',0],['sorin','treplev','fam','외삼촌 · 조카',0],
+ ['arkadina','trigorin','love','연인',2],['trigorin','nina','love','사랑',2],['treplev','nina','love','첫사랑',2],['masha','treplev','love','짝사랑',1],
+ ['medvedenko','masha','love','짝사랑',1],['shamraev','masha','fam','딸',0],['shamraev','polina','fam','부부',0],['polina','dorn','love','짝사랑',1]];
+function drawRel(){
+  const box=document.getElementById('rel');if(!box)return;const svg=box.querySelector('svg');
+  svg.querySelectorAll('line,text').forEach(e=>e.remove());
+  const W=box.clientWidth,H=box.clientHeight;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const R={};box.querySelectorAll('.pt').forEach(p=>{const im=p.querySelector('img');const x=p.offsetLeft+im.offsetLeft,y=p.offsetTop+im.offsetTop;
+    R[p.dataset.id]={cx:x+im.offsetWidth/2,cy:y+im.offsetHeight/2,l:x-6,r:x+im.offsetWidth+6,t:y-6,b:p.offsetTop+p.offsetHeight+4}});
+  const clip=(a,dx,dy)=>{const tx=dx>0?(a.r-a.cx)/dx:dx<0?(a.cx-a.l)/-dx:1e9,ty=dy>0?(a.b-a.cy)/dy:dy<0?(a.cy-a.t)/-dy:1e9;const t=Math.min(tx,ty);return[a.cx+dx*t,a.cy+dy*t]};
+  const NS='http://www.w3.org/2000/svg';
+  REL.forEach(([a,b,k,lab,dir],i)=>{const A=R[a],B=R[b];if(!A||!B)return;const dx=B.cx-A.cx,dy=B.cy-A.cy;
+    const p1=clip(A,dx,dy),p2=clip(B,-dx,-dy);const l=document.createElementNS(NS,'line');
+    l.setAttribute('x1',p1[0]);l.setAttribute('y1',p1[1]);l.setAttribute('x2',p2[0]);l.setAttribute('y2',p2[1]);l.setAttribute('class',k);
+    const len=Math.hypot(p2[0]-p1[0],p2[1]-p1[1]);l.style.setProperty('--len',len);l.style.transitionDelay=(.5+i*.12)+'s';
+    if(dir>=1)l.setAttribute('marker-end','url(#ar)');if(dir===2)l.setAttribute('marker-start','url(#ar)');svg.appendChild(l);
+    if(lab){const t=document.createElementNS(NS,'text');t.textContent=lab;const vert=Math.abs(p2[0]-p1[0])<4;t.setAttribute('x',(p1[0]+p2[0])/2+(vert?10:0));t.setAttribute('y',(p1[1]+p2[1])/2+(vert?4:-6));
+      t.setAttribute('text-anchor',vert?'start':'middle');t.setAttribute('class',k);t.style.transitionDelay=(1+i*.12)+'s';svg.appendChild(t)}});
+}
+addEventListener('resize',drawRel);
+
+/* input */
+addEventListener('keydown',e=>{
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next()}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+  else if(e.key==='f'||e.key==='F')fs();
+  else if(e.key==='m'||e.key==='M')toggleMenu();
+  else if(e.key==='Escape')document.getElementById('menu').classList.remove('open');
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);
+});
+let wheelT=0;
+addEventListener('wheel',e=>{if(document.getElementById('menu').classList.contains('open'))return;const now=Date.now();if(now-wheelT<900||Math.abs(e.deltaY)<20)return;wheelT=now;e.deltaY>0?next():prev()},{passive:true});
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX);addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)d<0?next():prev();tx=null});
+
+/* ===== particle FX ===== */
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');let W,H,mode='none',parts=[];
+function rs(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio}rs();addEventListener('resize',rs);
+function setFx(m){if(m==='papers'&&document.documentElement.classList.contains('print'))m='dust';if(m===mode)return;mode=m;parts=[];
+  const n=m==='rain'?260:m==='dust'?90:m==='papers'?26:0;for(let i=0;i<n;i++)parts.push(spawn(true))}
+function spawn(init){const r=Math.random;
+  if(mode==='rain')return{x:r()*W,y:init?r()*H:-20,v:(14+r()*10)*devicePixelRatio,l:(14+r()*22)*devicePixelRatio,a:.12+r()*.25};
+  if(mode==='dust')return{x:r()*W,y:r()*H,vx:(r()-.5)*.25,vy:-(.1+r()*.35),s:(.6+r()*1.8)*devicePixelRatio,a:r()*.5,t:r()*6};
+  return{x:r()*W,y:init?r()*H:H+40,vx:(r()-.5)*.6,vy:-(.4+r()*.9)*devicePixelRatio,w:(10+r()*16)*devicePixelRatio,rot:r()*6,vr:(r()-.5)*.02,a:.25+r()*.4,sk:r()};
+}
+function loop(){cx.clearRect(0,0,W,H);
+  if(mode==='rain'){cx.lineWidth=1*devicePixelRatio;parts.forEach((p,i)=>{cx.strokeStyle=`rgba(200,210,225,${p.a})`;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x-p.l*.12,p.y+p.l);cx.stroke();p.y+=p.v;p.x-=p.v*.12;if(p.y>H)parts[i]=spawn(false),parts[i].x=Math.random()*W*1.1})}
+  else if(mode==='dust'){parts.forEach(p=>{p.t+=.02;p.x+=p.vx+Math.sin(p.t)*.2;p.y+=p.vy;if(p.y<0){p.y=H;p.x=Math.random()*W}
+    cx.fillStyle=`rgba(255,225,180,${p.a*(.6+.4*Math.sin(p.t*2))})`;cx.beginPath();cx.arc(p.x,p.y,p.s,0,7);cx.fill()})}
+  else if(mode==='papers'){parts.forEach((p,i)=>{p.x+=p.vx+Math.sin(p.y/200)*.5;p.y+=p.vy;p.rot+=p.vr;if(p.y<-60)parts[i]=spawn(false);
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.scale(1,.55+.45*Math.sin(p.rot*3));cx.fillStyle=`rgba(240,233,220,${p.a})`;cx.fillRect(-p.w/2,-p.w*.65,p.w,p.w*1.3);cx.restore()})}
+  requestAnimationFrame(loop)}
+loop();
+
+/* start */
+const [h,hs]=location.hash.slice(1).split('.').map(Number);go(h&&h<=slides.length?h-1:0);if(hs){step=Math.min(hs,nSteps(slides[cur]));applyStep()}
+const help=document.getElementById('help');setTimeout(()=>help.classList.add('show'),800);setTimeout(()=>help.classList.remove('show'),5000);
+
+if(document.documentElement.classList.contains('pdf')){
+  slides.forEach(s=>{s.classList.add('active');s.querySelectorAll('[data-step]').forEach(e=>e.classList.add('on'));if(s.classList.contains('room'))s.classList.add('panel-on');runCounts(s);
+    const bars=s.querySelectorAll('.bi .b i');bars.forEach(b=>b.style.width=(+b.dataset.w/300*100)+'%');});
+  drawRel();
+}
+</script>
+</body>
+</html>
