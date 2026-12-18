@@ -485,39 +485,53 @@ table.pos{width:100%;border-collapse:collapse;margin-top:calc(var(--u)*3);font-s
 .sc-pop .sc-ch div{margin:.15em 0}
 .sc-pop .blank{display:inline-block;width:7em;border-bottom:1px solid #2a241c;margin:0 .2em}
 
-/* staff pamphlet (slide 16 step) */
+/* staff pamphlet (slide 16 step) — tri-fold, each panel 99x210mm */
 .intro16{transition:opacity .8s,filter .8s,transform .8s var(--ease)}
 .slide:has(.pamph.on) .intro16{opacity:0;filter:blur(6px);transform:scale(.96);pointer-events:none}
-.pamph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1.6);pointer-events:none;opacity:0;transition:opacity .6s}
+.pamph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1.2);pointer-events:none;opacity:0;transition:opacity .6s}
 .pamph.on{opacity:1;pointer-events:auto}
-.pm-staff{display:flex;align-items:center;gap:.8em;font-size:calc(var(--u)*1.05);color:#cfc6b8;letter-spacing:.02em;opacity:0;transform:translateY(-8px);transition:.8s var(--ease) .2s}
-.pm-staff i{width:.6em;height:.6em;border-radius:50%;background:var(--gold2);box-shadow:0 0 12px var(--gold2)}
+.pm-staff{display:flex;align-items:center;gap:.8em;font-size:calc(var(--u)*.95);color:#cfc6b8;opacity:0;transform:translateY(-8px);transition:.8s var(--ease) .2s}
+.pm-staff i{width:.55em;height:.55em;border-radius:50%;background:var(--gold2);box-shadow:0 0 12px var(--gold2)}
 .pamph.on .pm-staff{opacity:1;transform:none}
-.pm-sheet{display:flex;width:calc(var(--u)*82);height:calc(var(--u)*40);perspective:1600px;filter:drop-shadow(0 30px 50px rgba(0,0,0,.7))}
-.pm-col{flex:1;background:linear-gradient(180deg,#f4ecdc,#e8dcc4);color:#2a241c;padding:calc(var(--u)*2.6) calc(var(--u)*2.4);position:relative;font-size:calc(var(--u)*1.05);line-height:1.72;transform-origin:left center;transform:rotateY(-80deg);opacity:0;transition:transform 1s var(--ease),opacity .6s}
-.pm-col:nth-child(2){background:linear-gradient(180deg,#efe6d4,#e3d6bc);transition-delay:.15s}
+.pm-sheet{--ph:calc(var(--u)*45.5);margin-bottom:calc(var(--u)*2.5);display:flex;height:var(--ph);perspective:1800px;filter:drop-shadow(0 30px 50px rgba(0,0,0,.75))}
+.pm-col{width:calc(var(--ph)*99/210);height:100%;box-sizing:border-box;background:#f2ebdd;color:#2b251d;padding:calc(var(--u)*2.4) calc(var(--u)*2.1);position:relative;font-size:calc(var(--u)*.86);line-height:1.7;letter-spacing:-.01em;display:flex;flex-direction:column;
+  background-image:radial-gradient(rgba(90,70,40,.06) 1px,transparent 1px);background-size:3px 3px;
+  transform-origin:left center;transform:rotateY(-80deg);opacity:0;transition:transform 1s var(--ease),opacity .6s}
+.pm-col:nth-child(2){transition-delay:.15s;background-color:#efe7d7}
 .pm-col:nth-child(3){transition-delay:.3s}
-.pm-col+.pm-col::before{content:'';position:absolute;left:0;top:0;bottom:0;width:calc(var(--u)*1.2);background:linear-gradient(90deg,rgba(60,45,25,.18),transparent)}
+.pm-col+.pm-col::before{content:'';position:absolute;left:0;top:0;bottom:0;width:calc(var(--u)*1.4);background:linear-gradient(90deg,rgba(60,45,25,.16),transparent);pointer-events:none}
 .pamph.on .pm-col{transform:none;opacity:1}
-.pm-cover{background:linear-gradient(170deg,#1b1a1d,#0d0d10)!important;color:#efe7da;display:flex;flex-direction:column}
-.pm-k{font-family:var(--en);font-size:calc(var(--u)*.72);letter-spacing:.25em;color:var(--gold2)}
-.pm-gull{width:calc(var(--u)*4);margin-top:calc(var(--u)*3.4)}.pm-gull path{fill:none;stroke:var(--gold2);stroke-width:2.4;stroke-linecap:round}
-.pm-cover h3{font-family:var(--serif);font-weight:400;font-size:calc(var(--u)*3.3);line-height:1.2;margin:calc(var(--u)*1.2) 0 calc(var(--u)*.6)}
-.pm-sub{font-family:var(--serif);color:var(--gold2);font-size:calc(var(--u)*1.25)}
-.pm-welcome{margin-top:auto;font-family:var(--serif);font-size:calc(var(--u)*1.3);line-height:1.6;color:#e5ddd0}
-.pm-meta{margin-top:calc(var(--u)*1.4);padding-top:calc(var(--u)*1);border-top:1px solid rgba(255,255,255,.15);font-size:calc(var(--u)*.82);color:#9d958a;line-height:1.7}
-.pm-h{font-family:var(--serif);font-size:calc(var(--u)*1.45);color:#7a5a2c;margin-bottom:calc(var(--u)*.8);padding-bottom:calc(var(--u)*.5);border-bottom:1px solid rgba(60,45,25,.25)}
-.pm-h2{margin-top:calc(var(--u)*1.6)}
-.pm-col p{margin:0 0 .6em}.pm-col p b{font-weight:600}
-.pm-em{font-family:var(--serif);color:#5d3f1d}
-.pm-ppl{list-style:none;padding:0;margin:0;font-size:calc(var(--u)*.98)}
-.pm-ppl li{display:flex;gap:.8em;padding:.18em 0;border-bottom:1px dotted rgba(60,45,25,.25)}
-.pm-ppl b{min-width:5.4em;font-weight:600}
-.pm-route{display:flex;flex-wrap:wrap;align-items:center;gap:.35em;color:#9a7b4a;font-size:calc(var(--u)*.95)}
-.pm-route span{border:1px solid #9a7b4a;border-radius:99px;padding:.1em .7em;color:#2a241c}
-.pm-route span.on{background:#2a241c;color:#f4ecdc;border-color:#2a241c}
-.pm-rules{margin:0;padding-left:1.2em;font-size:calc(var(--u)*.98);line-height:1.65}
-.pm-rules li{margin-bottom:.45em}
+/* cover */
+.pm-cover{background:#0e0e11!important;color:#efe7da;padding:0}
+.pm-ph{height:56%;background-size:cover;background-position:center;position:relative}
+.pm-ph::after{content:'';position:absolute;inset:-1px;background:linear-gradient(180deg,rgba(14,14,17,.1),rgba(14,14,17,.25) 50%,#0e0e11 99%)}
+.pm-cv{flex:1;display:flex;flex-direction:column;padding:0 calc(var(--u)*2.1) calc(var(--u)*2.2);margin-top:calc(var(--u)*-5.5);position:relative}
+.pm-k{font-family:var(--en);font-size:calc(var(--u)*.62);letter-spacing:.32em;color:var(--gold2)}
+.pm-cover h3{font-family:var(--serif);font-weight:400;font-size:calc(var(--u)*2.7);line-height:1.18;margin:calc(var(--u)*.7) 0 calc(var(--u)*.5);letter-spacing:-.02em}
+.pm-sub{font-family:var(--serif);color:var(--gold2);font-size:calc(var(--u)*1.02)}
+.pm-welcome{margin-top:auto;font-family:var(--serif);font-size:calc(var(--u)*1.05);line-height:1.65;color:#ddd4c6}
+.pm-meta{margin-top:calc(var(--u)*1.2);padding-top:calc(var(--u)*.9);border-top:1px solid rgba(255,255,255,.16);display:grid;grid-template-columns:1fr 1fr;gap:.2em .8em;font-size:calc(var(--u)*.7);color:#9d958a}
+/* inner */
+.pm-h{display:flex;align-items:baseline;gap:.55em;font-family:var(--serif);font-size:calc(var(--u)*1.2);color:#2b251d;margin:0 0 calc(var(--u)*.7);padding-bottom:calc(var(--u)*.45);border-bottom:1px solid #2b251d}
+.pm-h em{font-style:normal;font-family:var(--en);font-size:.62em;letter-spacing:.1em;color:#9a7440}
+.pm-h~.pm-h{margin-top:calc(var(--u)*1.4)}
+.pm-col p{margin:0 0 .55em}.pm-col p b{font-weight:600}
+.pm-shot{height:calc(var(--u)*6.4);background-size:cover;background-position:center 60%;margin:.25em 0 .8em;position:relative;filter:grayscale(.2)}
+.pm-shot span{position:absolute;left:0;bottom:0;background:rgba(14,14,17,.75);color:#e9e0d1;font-size:calc(var(--u)*.6);padding:.25em .7em;letter-spacing:.04em}
+.pm-col blockquote{margin:.1em 0 .8em;padding:.1em 0 .1em .9em;border-left:2px solid #a3412b;font-family:var(--serif);font-style:italic;color:#6e3324;font-size:calc(var(--u)*.86);line-height:1.6}
+.pm-col blockquote cite{display:block;font-style:normal;font-family:var(--sans);font-size:.78em;color:#9a7440;margin-top:.3em}
+.pm-em{margin-top:auto!important;font-family:var(--serif);color:#2b251d;font-size:calc(var(--u)*.95);padding-top:.6em;border-top:1px solid rgba(60,45,25,.25)}
+.pm-ppl{list-style:none;padding:0;margin:0;display:grid;gap:calc(var(--u)*.45)}
+.pm-ppl li{display:flex;align-items:center;gap:.8em;font-size:calc(var(--u)*.76);color:#6d6253;line-height:1.35}
+.pm-ppl img{width:calc(var(--u)*2.5);height:calc(var(--u)*2.5);border-radius:50%;object-fit:cover;filter:grayscale(.3);border:1px solid rgba(60,45,25,.3)}
+.pm-ppl b{display:block;font-weight:600;color:#2b251d;font-size:calc(var(--u)*.86)}
+.pm-route{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*.35);counter-reset:r}
+.pm-route div{height:calc(var(--u)*3.6);background-size:cover;background-position:center;position:relative;filter:grayscale(.25);counter-increment:r}
+.pm-route div::before{content:counter(r);position:absolute;top:.25em;left:.35em;font-family:var(--en);font-size:calc(var(--u)*.6);color:#fff;opacity:.85}
+.pm-route span{position:absolute;inset:auto 0 0 0;background:linear-gradient(0deg,rgba(14,14,17,.85),transparent);color:#f2ebdd;font-size:calc(var(--u)*.68);padding:.6em .5em .25em}
+.pm-route .end{outline:2px solid #9a7440;outline-offset:-2px}
+.pm-rules{margin:0;padding-left:1.15em;font-size:calc(var(--u)*.8);line-height:1.55}
+.pm-rules li{margin-bottom:.35em}.pm-rules li::marker{color:#9a7440;font-family:var(--en)}
 .pdf .pamph .pm-col{transition:none}
 #fx{transition:opacity .8s}
 body:has(.slide.active .pamph.on) #fx{opacity:.12}
@@ -853,36 +867,48 @@ body:has(.slide.active .pamph.on) #fx{opacity:.12}
     <div class="pm-staff"><i></i>공연 전 · 스태프가 로비에 손님을 모아 안내서를 건네고, 짧게 설명한 뒤 공연을 시작한다</div>
     <div class="pm-sheet">
       <div class="pm-col pm-cover">
-        <div class="pm-k">HOUSE GUIDE · 입문서</div>
-        <svg class="pm-gull" viewBox="0 0 60 24"><path d="M2 14 Q16 2 30 14 Q44 2 58 14"/></svg>
-        <h3>갈매기가<br>돌아오는 밤</h3>
-        <div class="pm-sub">트레플레프의 머릿속</div>
-        <p class="pm-welcome">오늘 밤,<br>당신은 이 집의 손님입니다.</p>
-        <div class="pm-meta">주말 이틀 · 13시 · 16시 · 19시<br>회당 12명 · 공연 50분 · 사전 전시 30분</div>
+        <div class="pm-ph" style="background-image:url(img/lobby.jpg)"></div>
+        <div class="pm-cv">
+          <div class="pm-k">HOUSE GUIDE</div>
+          <h3>갈매기가<br>돌아오는 밤</h3>
+          <div class="pm-sub">트레플레프의 머릿속</div>
+          <p class="pm-welcome">오늘 밤,<br>당신은 이 집의 손님입니다.</p>
+          <div class="pm-meta"><span>주말 이틀</span><span>13 · 16 · 19시</span><span>회당 12명</span><span>공연 50분</span></div>
+        </div>
       </div>
       <div class="pm-col">
-        <div class="pm-h">이야기</div>
-        <p>호숫가의 소린 영지. 작가를 꿈꾸는 청년 <b>트레플레프</b>는 배우를 꿈꾸는 <b>니나</b>를 사랑하지만, 니나는 이름난 작가 <b>트리고린</b>을 따라 떠납니다.</p>
-        <p>2년 뒤 비 오는 밤, 니나가 잠시 돌아왔다가 다시 떠나고 트레플레프는 서재에 홀로 남습니다.</p>
-        <p class="pm-em">이 공연은 그 마지막 밤, 멈춰 버린 시간 속에서 시작해 그의 기억을 따라 거꾸로 걷습니다.</p>
-        <div class="pm-h pm-h2">이 집의 사람들</div>
+        <div class="pm-h"><em>01</em>이야기</div>
+        <p>호숫가의 소린 영지. 작가를 꿈꾸는 <b>트레플레프</b>는 새로운 연극을 쓰고, 사랑하는 <b>니나</b>를 가설무대에 세워 첫 작품 〈세계의 영혼〉을 올립니다.</p>
+        <div class="pm-shot" style="background-image:url(img/zone3_act1.jpg)"><span>1막 · 달 아래의 가설무대</span></div>
+        <p>객석에는 이름난 배우인 어머니 <b>아르카디나</b>가 앉아 있습니다. 그녀는 아들의 연극을 비웃고, 상처받은 아들은 스스로 막을 내립니다.</p>
+        <blockquote>“의사 선생님이 영원한 물질의 아버지인 악마에게 경의를 표하느라 모자를 벗으셨네.”<cite>아르카디나, 1막</cite></blockquote>
+        <p>그가 가장 인정받고 싶었던 사람은 어머니였습니다. 니나는 어머니의 연인 <b>트리고린</b>을 따라 떠나고, 2년 뒤 비 오는 밤 잠시 돌아왔다가 다시 떠납니다.</p>
+        <p class="pm-em">이 공연은 그 마지막 밤에서 시작해, 그의 기억을 따라 거꾸로 걷습니다.</p>
+      </div>
+      <div class="pm-col">
+        <div class="pm-h"><em>02</em>이 집의 사람들</div>
         <ul class="pm-ppl">
-          <li><b>트레플레프</b>작가 지망생 · 오늘의 안내자</li>
-          <li><b>니나</b>배우 지망생 · 그가 사랑한 사람</li>
-          <li><b>아르카디나</b>그의 어머니 · 유명 배우</li>
-          <li><b>트리고린</b>이름난 작가 · 어머니의 연인</li>
+          <li><img src="img/cast/treplev.jpg" alt=""><div><b>트레플레프</b>작가 지망생 · 오늘의 안내자</div></li>
+          <li><img src="img/cast/nina.jpg" alt=""><div><b>니나</b>배우 지망생 · 그가 사랑한 사람</div></li>
+          <li><img src="img/cast/arkadina.jpg" alt=""><div><b>아르카디나</b>그의 어머니 · 유명 배우</div></li>
+          <li><img src="img/cast/trigorin.jpg" alt=""><div><b>트리고린</b>이름난 작가 · 어머니의 연인</div></li>
         </ul>
-      </div>
-      <div class="pm-col">
-        <div class="pm-h">오늘의 동선</div>
-        <div class="pm-route"><span>로비</span>→<span>서재</span>→<span>3막</span>→<span>2막</span>→<span>1막</span>→<span class="on">서재</span></div>
-        <div class="pm-h pm-h2">관람 안내</div>
+        <div class="pm-h"><em>03</em>오늘의 동선</div>
+        <div class="pm-route">
+          <div style="background-image:url(img/lobby.jpg)"><span>로비</span></div>
+          <div style="background-image:url(img/zone0_study.jpg)"><span>서재</span></div>
+          <div style="background-image:url(img/zone1_act3.jpg)"><span>3막</span></div>
+          <div style="background-image:url(img/zone2_act2.jpg)"><span>2막</span></div>
+          <div style="background-image:url(img/zone3_act1.jpg)"><span>1막</span></div>
+          <div class="end" style="background-image:url(img/zone0_study.jpg)"><span>서재</span></div>
+        </div>
+        <div class="pm-h"><em>04</em>관람 안내</div>
         <ol class="pm-rules">
-          <li>공연은 방을 옮겨 다니며 진행됩니다. 스태프를 따라 이동해 주세요.</li>
-          <li>참여 강도는 직접 고릅니다. 배역은 자원한 손님에게만, 대본은 방에서 건네 드려요.</li>
-          <li>참여는 언제나 선택입니다. 침묵하거나 거절해도 괜찮습니다.</li>
-          <li>공연 중 촬영은 삼가 주세요. 끝난 뒤 모든 방을 자유롭게 찍을 수 있습니다.</li>
-          <li>마지막 서재에서, 당신의 문장을 ‘문장의 벽’에 남겨 주세요.</li>
+          <li>스태프를 따라 방을 옮겨 다닙니다.</li>
+          <li>참여 강도는 직접 고릅니다. 대본은 방에서 건네 드려요.</li>
+          <li>침묵하거나 거절해도 괜찮습니다.</li>
+          <li>촬영은 공연이 끝난 뒤 자유롭게.</li>
+          <li>마지막 서재의 ‘문장의 벽’에 한 줄을 남겨 주세요.</li>
         </ol>
       </div>
     </div>
