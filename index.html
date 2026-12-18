@@ -484,6 +484,43 @@ table.pos{width:100%;border-collapse:collapse;margin-top:calc(var(--u)*3);font-s
 .sc-pop .sc-ch{margin-top:.8em;padding-top:.7em;border-top:1px dashed rgba(60,48,30,.35);font-size:calc(var(--u)*.98)}
 .sc-pop .sc-ch div{margin:.15em 0}
 .sc-pop .blank{display:inline-block;width:7em;border-bottom:1px solid #2a241c;margin:0 .2em}
+
+/* staff pamphlet (slide 16 step) */
+.intro16{transition:opacity .8s,filter .8s,transform .8s var(--ease)}
+.slide:has(.pamph.on) .intro16{opacity:0;filter:blur(6px);transform:scale(.96);pointer-events:none}
+.pamph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1.6);pointer-events:none;opacity:0;transition:opacity .6s}
+.pamph.on{opacity:1;pointer-events:auto}
+.pm-staff{display:flex;align-items:center;gap:.8em;font-size:calc(var(--u)*1.05);color:#cfc6b8;letter-spacing:.02em;opacity:0;transform:translateY(-8px);transition:.8s var(--ease) .2s}
+.pm-staff i{width:.6em;height:.6em;border-radius:50%;background:var(--gold2);box-shadow:0 0 12px var(--gold2)}
+.pamph.on .pm-staff{opacity:1;transform:none}
+.pm-sheet{display:flex;width:calc(var(--u)*82);height:calc(var(--u)*40);perspective:1600px;filter:drop-shadow(0 30px 50px rgba(0,0,0,.7))}
+.pm-col{flex:1;background:linear-gradient(180deg,#f4ecdc,#e8dcc4);color:#2a241c;padding:calc(var(--u)*2.6) calc(var(--u)*2.4);position:relative;font-size:calc(var(--u)*1.05);line-height:1.72;transform-origin:left center;transform:rotateY(-80deg);opacity:0;transition:transform 1s var(--ease),opacity .6s}
+.pm-col:nth-child(2){background:linear-gradient(180deg,#efe6d4,#e3d6bc);transition-delay:.15s}
+.pm-col:nth-child(3){transition-delay:.3s}
+.pm-col+.pm-col::before{content:'';position:absolute;left:0;top:0;bottom:0;width:calc(var(--u)*1.2);background:linear-gradient(90deg,rgba(60,45,25,.18),transparent)}
+.pamph.on .pm-col{transform:none;opacity:1}
+.pm-cover{background:linear-gradient(170deg,#1b1a1d,#0d0d10)!important;color:#efe7da;display:flex;flex-direction:column}
+.pm-k{font-family:var(--en);font-size:calc(var(--u)*.72);letter-spacing:.25em;color:var(--gold2)}
+.pm-gull{width:calc(var(--u)*4);margin-top:calc(var(--u)*3.4)}.pm-gull path{fill:none;stroke:var(--gold2);stroke-width:2.4;stroke-linecap:round}
+.pm-cover h3{font-family:var(--serif);font-weight:400;font-size:calc(var(--u)*3.3);line-height:1.2;margin:calc(var(--u)*1.2) 0 calc(var(--u)*.6)}
+.pm-sub{font-family:var(--serif);color:var(--gold2);font-size:calc(var(--u)*1.25)}
+.pm-welcome{margin-top:auto;font-family:var(--serif);font-size:calc(var(--u)*1.3);line-height:1.6;color:#e5ddd0}
+.pm-meta{margin-top:calc(var(--u)*1.4);padding-top:calc(var(--u)*1);border-top:1px solid rgba(255,255,255,.15);font-size:calc(var(--u)*.82);color:#9d958a;line-height:1.7}
+.pm-h{font-family:var(--serif);font-size:calc(var(--u)*1.45);color:#7a5a2c;margin-bottom:calc(var(--u)*.8);padding-bottom:calc(var(--u)*.5);border-bottom:1px solid rgba(60,45,25,.25)}
+.pm-h2{margin-top:calc(var(--u)*1.6)}
+.pm-col p{margin:0 0 .6em}.pm-col p b{font-weight:600}
+.pm-em{font-family:var(--serif);color:#5d3f1d}
+.pm-ppl{list-style:none;padding:0;margin:0;font-size:calc(var(--u)*.98)}
+.pm-ppl li{display:flex;gap:.8em;padding:.18em 0;border-bottom:1px dotted rgba(60,45,25,.25)}
+.pm-ppl b{min-width:5.4em;font-weight:600}
+.pm-route{display:flex;flex-wrap:wrap;align-items:center;gap:.35em;color:#9a7b4a;font-size:calc(var(--u)*.95)}
+.pm-route span{border:1px solid #9a7b4a;border-radius:99px;padding:.1em .7em;color:#2a241c}
+.pm-route span.on{background:#2a241c;color:#f4ecdc;border-color:#2a241c}
+.pm-rules{margin:0;padding-left:1.2em;font-size:calc(var(--u)*.98);line-height:1.65}
+.pm-rules li{margin-bottom:.45em}
+.pdf .pamph .pm-col{transition:none}
+#fx{transition:opacity .8s}
+body:has(.slide.active .pamph.on) #fx{opacity:.12}
 /* relation chart */
 .rel{position:absolute;left:calc(var(--u)*7);right:calc(var(--u)*7);top:calc(var(--u)*14);bottom:calc(var(--u)*6.2)}
 .rel-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:1}
@@ -804,12 +841,51 @@ table.pos{width:100%;border-collapse:collapse;margin-top:calc(var(--u)*3);font-s
 </section>
 
 <section class="slide dark" data-title="이제, 집 안으로" data-chapter="02 Work" data-fx="rain" style="background:#06070a">
-  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+  <div class="intro16" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
     <div class="eyebrow rv">Docent Performance · 50 min</div>
     <h2 class="line-in serif" style="font-weight:300;font-size:calc(var(--u)*4.6);line-height:1.45;margin-top:calc(var(--u)*2.4)">
       <span><i>관객이 점차</i></span><span><i style="transition-delay:.18s">배우가 되는 50분</i></span></h2>
     <p class="lead rv d5" style="margin-top:calc(var(--u)*2.4)">비 오는 밤, 로비에서 시작합니다.<br>지금부터 손님은 이 집의 사람입니다.</p>
     <p class="small rv d7" style="margin-top:calc(var(--u)*3)">사전 전시 30분 별도 · 이동 포함 50분 · 커튼콜 5분 및 교류 15분 별도</p>
+  </div>
+
+  <div class="pamph" data-step="1">
+    <div class="pm-staff"><i></i>공연 전 · 스태프가 로비에 손님을 모아 안내서를 건네고, 짧게 설명한 뒤 공연을 시작한다</div>
+    <div class="pm-sheet">
+      <div class="pm-col pm-cover">
+        <div class="pm-k">HOUSE GUIDE · 입문서</div>
+        <svg class="pm-gull" viewBox="0 0 60 24"><path d="M2 14 Q16 2 30 14 Q44 2 58 14"/></svg>
+        <h3>갈매기가<br>돌아오는 밤</h3>
+        <div class="pm-sub">트레플레프의 머릿속</div>
+        <p class="pm-welcome">오늘 밤,<br>당신은 이 집의 손님입니다.</p>
+        <div class="pm-meta">주말 이틀 · 13시 · 16시 · 19시<br>회당 12명 · 공연 50분 · 사전 전시 30분</div>
+      </div>
+      <div class="pm-col">
+        <div class="pm-h">이야기</div>
+        <p>호숫가의 소린 영지. 작가를 꿈꾸는 청년 <b>트레플레프</b>는 배우를 꿈꾸는 <b>니나</b>를 사랑하지만, 니나는 이름난 작가 <b>트리고린</b>을 따라 떠납니다.</p>
+        <p>2년 뒤 비 오는 밤, 니나가 잠시 돌아왔다가 다시 떠나고 트레플레프는 서재에 홀로 남습니다.</p>
+        <p class="pm-em">이 공연은 그 마지막 밤, 멈춰 버린 시간 속에서 시작해 그의 기억을 따라 거꾸로 걷습니다.</p>
+        <div class="pm-h pm-h2">이 집의 사람들</div>
+        <ul class="pm-ppl">
+          <li><b>트레플레프</b>작가 지망생 · 오늘의 안내자</li>
+          <li><b>니나</b>배우 지망생 · 그가 사랑한 사람</li>
+          <li><b>아르카디나</b>그의 어머니 · 유명 배우</li>
+          <li><b>트리고린</b>이름난 작가 · 어머니의 연인</li>
+        </ul>
+      </div>
+      <div class="pm-col">
+        <div class="pm-h">오늘의 동선</div>
+        <div class="pm-route"><span>로비</span>→<span>서재</span>→<span>3막</span>→<span>2막</span>→<span>1막</span>→<span class="on">서재</span></div>
+        <div class="pm-h pm-h2">관람 안내</div>
+        <ol class="pm-rules">
+          <li>공연은 방을 옮겨 다니며 진행됩니다. 스태프를 따라 이동해 주세요.</li>
+          <li>참여 강도는 직접 고릅니다. 배역은 자원한 손님에게만, 대본은 방에서 건네 드려요.</li>
+          <li>참여는 언제나 선택입니다. 침묵하거나 거절해도 괜찮습니다.</li>
+          <li>공연 중 촬영은 삼가 주세요. 끝난 뒤 모든 방을 자유롭게 찍을 수 있습니다.</li>
+          <li>마지막 서재에서, 당신의 문장을 ‘문장의 벽’에 남겨 주세요.</li>
+        </ol>
+      </div>
+    </div>
   </div>
 </section>
 
